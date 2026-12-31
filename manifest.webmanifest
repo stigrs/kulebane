@@ -1,0 +1,22 @@
+{
+ "name": "Kulebane",
+ "short_name": "Kulebane",
+ "lang": "no",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1f2b1c",
+ "theme_color": "#1f2b1c",
+ "icons": [
+  {
+   "src": "ikon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
