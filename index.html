@@ -113,6 +113,7 @@ h1{display:flex;align-items:center;gap:8px;height:32px}h1 svg{flex:none;width:30
 <label for="co_r" id="cow_r" hidden>Skriv kaliberet<input type="text" id="co_r" class="prof" autocomplete="off"></label>
 <label class="note" for="n_r">Beskrivelse<textarea id="n_r" rows="1" placeholder="Merke, modell"></textarea></label>
 <h3>Løp</h3><div id="f_b"></div><label for="n_l">Løpslengde (mm)<input type="text" inputmode="decimal" id="n_l"></label>
+<h3>Lyddemper</h3><label class="note" for="n_d">Beskrivelse<textarea id="n_d" rows="1" placeholder="Merke, modell"></textarea></label>
 <h3>Kikkertsikte</h3><label class="note" for="n_s">Beskrivelse<textarea id="n_s" rows="1" placeholder="Merke, modell"></textarea></label><div id="f_k"></div>
 <small>0,1 mil = 1 · ¼ MOA ≈ 0,73</small>
 </details>
@@ -363,7 +364,7 @@ $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}}
-const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_r","n_s","n_l"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
+const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_r","n_s","n_l","n_d"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
 const pick=ks=>Object.fromEntries(ks.map(k=>[k,P[k]])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let S=null;try{S=JSON.parse(lsg("kbS"))}catch(e){}
