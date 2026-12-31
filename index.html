@@ -52,7 +52,7 @@ main[data-view]>*{display:none!important}main[data-view]>#bar{display:flex!impor
 #hid{display:none}main.only #hid:not([hidden]){display:block}main.only #ed_p>:not(summary):not(#hid){display:none!important}
 /* faner og kompakt skuddbilde */
 main{padding-bottom:64px}#out{display:contents}
-main>h1{order:0}#bar{order:0}#err{order:1;margin:0}#eq{order:2}#warn{order:3}#top{order:4}#res{order:5}#dial{order:6}#more{order:7}#wnow{order:8}#pbr{order:9}#tab,#gear{order:10}#bkd{order:11}#foot{order:12}
+main>h1{order:0}#bar{order:0}#err{order:1;margin:0}#eq{order:2}#warn{order:3}#top{order:4}#res{order:5}#dial{order:6}#more{order:8}#wnow{order:7}#pbr{order:9}#tab,#gear{order:10}#bkd{order:11}#foot{order:12}
 main[data-tab=skudd]>.t-t:not(.t-s),main[data-tab=skudd]>.t-u,main[data-tab=skudd] #tab,main[data-tab=tabell]>.t-s:not(.t-t),main[data-tab=tabell]>.t-u,main[data-tab=tabell] #res,main[data-tab=tabell] #dial,main[data-tab=utstyr]>.t-s,main[data-tab=utstyr]>.t-t,main[data-tab=utstyr]>#out,main[data-tab=tabell]>#foot,main[data-tab=skudd]>#pbr,main[data-tab=tabell]>#pbr,main[data-tab=utstyr]>#pbr,main[data-tab=mpbr]>.t-s:not(.t-t),main[data-tab=mpbr]>.t-u,main[data-tab=mpbr]>#out{display:none!important}
 #eq{display:flex;justify-content:space-between;gap:8px;width:100%;margin:0;padding:8px 12px;min-height:40px;align-items:center;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;font:600 14px -apple-system,system-ui,sans-serif;text-align:left}
 #warn{display:flex;flex-wrap:wrap;gap:6px}#warn button{margin:0;width:auto;flex:1 1 auto;min-height:36px;padding:6px 10px;background:none;color:var(--fg);border:2px solid var(--acc);border-radius:8px;font:600 13px -apple-system,system-ui,sans-serif}
@@ -137,9 +137,8 @@ h1{display:flex;align-items:center;gap:8px;height:32px}h1 svg{flex:none;width:30
 <details id="bkd" class="t-u"><summary>Sikkerhetskopi</summary>
 <button type="button" id="bkf" style="margin-top:8px">Lagre i iCloud</button>
 <label class="note" for="bkr">Hent kopi fra iCloud<input type="file" id="bkr" accept=".txt,.json,text/plain,application/json" style="display:block;margin-top:4px;max-width:100%;font:inherit"></label>
-<button type="button" id="bk" style="margin-top:8px">Kopier som tekst</button>
-<label class="note" for="bkt">Lim inn kopi her<textarea id="bkt" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
-<p><button type="button" id="rs">Gjenopprett</button></p>
+<label class="note" for="bkt" hidden>Kopi<textarea id="bkt" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
+<p><button type="button" id="rs" hidden>Trykk for å erstatte alt</button></p>
 <p id="bkm" role="status"></p>
 </details>
 <p class="dim" id="foot">Bekreft banen med prøveskyting før jakt.</p>
@@ -518,27 +517,22 @@ $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s
 run()};
 load();
 const SH=["vz","ang","W","wd","T","p","rh"],msg=t=>$("bkm").textContent=t;let pending=null;
-const calm=()=>{pending=null;$("rs").textContent="Gjenopprett"};
+const calm=()=>{pending=null;$("rs").hidden=true};
 const count=b=>`${b.S.r.length} ${b.S.r.length>1?"rifler":"rifle"}, ${b.S.p.length} ${b.S.p.length>1?"patroner":"patron"}, ${Object.keys(b.S.z).length} innskyting${Object.keys(b.S.z).length==1?"":"er"}`;
 const snap=()=>{calm();save();return{app:"kulebane",v:1,dato:new Date().toISOString(),S,felles:{...pick(SH),wx:P.wx},tabell:tv}};
 $("bkf").onclick=async()=>{const b=snap(),name=`kulebane-${b.dato.slice(0,10)}.txt`,file=new File([JSON.stringify(b)],name,{type:"text/plain"});
  if(navigator.canShare&&navigator.canShare({files:[file]})){msg("Velg «Arkiver i Filer» og så iCloud Drive.");
   try{await navigator.share({files:[file]});return msg(`Delt: ${count(b)}. Sjekk at ${name} ligger i iCloud Drive.`)}
   catch(e){if(e.name=="AbortError")return msg("Avbrutt. Ingen kopi er lagret.")}}
- if(window.self!==window.top)return msg("Kan ikke lagre fil her. Bruk «Kopier som tekst».");
+ if(window.self!==window.top)return msg("Kan ikke lagre fil her. Bruk appen i Safari.");
  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
  msg(`Lastet ned ${name}. Flytt fila til iCloud Drive.`)};
 $("bkr").onchange=async()=>{const f=$("bkr").files[0];if(!f)return;calm();$("bkt").value=await f.text();$("bkr").value="";$("rs").onclick()};
-$("bk").onclick=async()=>{const b=snap();
- const t=$("bkt"),txt=JSON.stringify(b);t.value=txt;
- try{await navigator.clipboard.writeText(txt);msg(`Kopiert: ${count(b)}. Lim teksten inn i Notater og lagre.`)}
- catch(e){t.focus();t.select();msg("Klarte ikke å kopiere automatisk. Teksten er merket: velg Kopier, og lim den inn i Notater.")}};
 const obj=o=>o&&typeof o=="object"&&!Array.isArray(o);
 const parse=x=>{const b=JSON.parse(x.trim()),list=a=>Array.isArray(a)&&a.length&&a.every(o=>obj(o)&&typeof o.id=="string"&&typeof o.name=="string"&&obj(o.v)&&obj(o.t));
  if(!obj(b)||b.app!=="kulebane"||!obj(b.S)||!list(b.S.r)||!list(b.S.p)||!obj(b.S.z)||!Object.values(b.S.z).every(obj))throw 0;return b};
-$("bkt").oninput=()=>{calm();msg("")};
-$("rs").onclick=()=>{let b;try{b=parse($("bkt").value)}catch(e){calm();return msg("Teksten er ikke en hel sikkerhetskopi fra Kulebane. Ingenting er endret.")}
- if(!pending){pending=1;$("rs").textContent="Trykk igjen for å erstatte alt";return msg(`Kopi fra ${new Date(b.dato).toLocaleDateString("no")}: ${count(b)}. Alt som ligger i appen nå, blir erstattet.`)}
+$("rs").onclick=()=>{let b;try{b=parse($("bkt").value)}catch(e){calm();return msg("Fila er ikke en hel sikkerhetskopi fra Kulebane. Ingenting er endret.")}
+ if(!pending){pending=1;$("rs").hidden=false;return msg(`Kopi fra ${new Date(b.dato).toLocaleDateString("no")}: ${count(b)}. Alt som ligger i appen nå, blir erstattet.`)}
  calm();S=b.S;const f=obj(b.felles)?b.felles:{};if("W" in f&&!("wd" in f)){f.wd=f.W<0?9:3;f.W=Math.abs(f.W)}for(const k of SH)if(k in f)put(k,f[k]===null?"":f[k]);
  if(obj(f.wx))P.wx=f.wx;else delete P.wx;
  if(obj(b.tabell))for(const k in tv)if(k in b.tabell){tv[k]=b.tabell[k];$(k).value=tv[k]}
