@@ -26,27 +26,56 @@ p.h{margin:8px 0 0;font-weight:600;font-size:14px}
 h3{font-size:15px;margin:16px 0 0;color:var(--acc)}#n_l{width:104px;font-size:16px;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;text-align:right}
 select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px}.btns{display:flex;gap:8px;margin-top:8px}#nz{margin:0;padding:10px;border:2px solid var(--acc);border-radius:8px;font-weight:600}#reg{margin-top:10px}
 #err{color:var(--acc);font-weight:600}
+.pick{border:1px solid var(--line);border-radius:8px;margin:0 0 8px}.pick summary{padding:10px;display:flex;gap:10px;align-items:baseline}.pick summary span{color:var(--dim);font-weight:400;min-width:52px}.pick summary b{flex:1}.pick summary::after{content:"▾";color:var(--acc)}.pick[open] summary::after{content:"▴"}
+.pick ul{list-style:none;margin:0;padding:0}.pick li{display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}.pick li button{border:0;background:none;color:inherit;font:inherit;width:auto;margin:0;padding:10px;min-height:44px}.pick li .name{flex:1;text-align:left;min-width:0}.pick li .name small{display:block;color:var(--dim)}.pick li.on .name,.pick li.on .name small{color:var(--acc);font-weight:600}.pick li .more{min-width:44px;font-size:20px}.pick .menu{display:flex;width:100%;justify-content:flex-end}.pick .menu button{color:var(--acc)}.pick .menu button:disabled{opacity:.4}
+.pick .add{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font:inherit;text-align:left;padding:10px;min-height:44px;margin:0}
+[hidden]{display:none!important}
+#bar{display:none;align-items:center;gap:12px}#bar button{width:auto;margin:0;min-height:44px}#bar h2{margin:0}
+#ed_r,#ed_p{display:none}#ed_r>summary,#ed_p>summary{display:none}
+main[data-view]>*{display:none!important}main[data-view]>#bar{display:flex!important}main[data-view]>#err:not([hidden]){display:block!important}main[data-view=r]>#ed_r,main[data-view=p]>#ed_p{display:block!important}
+#gear .btns button{color:var(--acc)}#nzb{display:block;margin-top:8px}
+#clock{display:block;width:200px;height:200px;margin:8px auto;touch-action:none;cursor:pointer}#clock .face{fill:var(--bg);stroke:var(--line);stroke-width:2}#clock text{fill:var(--fg);font-size:15px;text-anchor:middle}#clock #arrow path{stroke:var(--acc);stroke-width:6;fill:none}#clock #arrow .tip{fill:var(--acc);stroke:none}#clock .me{fill:var(--fg)}
+#f_v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#f_v>*{grid-column:1/-1;order:5;margin:0}#f_v>label[for=i_wd]{order:1}#f_v>#clock{order:2;margin:0 auto}#f_v>label[for=i_W]{order:3}#f_v>#s_W{order:4}
+#f_v>label[for=i_T],#f_v>label[for=i_p],#f_v>label[for=i_rh],.met .pair label{grid-column:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch;font-size:13px;color:var(--dim);text-align:center}
+#f_v>label[for=i_T],#f_v>label[for=i_p],#f_v>label[for=i_rh]{border-top:1px solid var(--line);padding-top:10px}
+#f_v input.num,.met input.num{color:var(--fg)}#f_v>label[for=i_T] input,#f_v>label[for=i_p] input,#f_v>label[for=i_rh] input,.met .pair input{width:100%;box-sizing:border-box;text-align:center;font-size:18px}
+#clock .face{fill:var(--card)}#clock{width:220px;height:220px}
+.met{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.met .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.met .pair label{margin:0}
+.met button{display:block;width:100%;margin:10px 0 0;min-height:46px;background:var(--acc);border:0;border-radius:8px;color:var(--card);font-weight:600}.met p:empty{display:none}.met small{display:block;margin-top:8px;text-align:center}
+.rng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.rng label{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;font-size:13px;color:var(--dim);text-align:center}.rng input.num{width:100%;box-sizing:border-box;text-align:center;font-size:18px;color:var(--fg)}
+#tb{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}#tb th,#tb td{border:0;padding:8px 3px;text-align:right}
+#tb thead th{font-size:11px;font-weight:600;color:var(--dim);padding:3px}#tb thead tr:first-child th[colspan]{text-align:center;color:var(--acc);border-bottom:1px solid var(--line)}#tb thead th[rowspan]{vertical-align:bottom}#tb thead th.h{color:var(--acc);text-align:right;border-bottom:1px solid var(--line)}#tb thead{border-bottom:2px solid var(--line)}
+#tb tbody tr:nth-child(even){background:var(--bg)}#tb tbody th{font-weight:700;font-size:15px;padding-left:6px;text-align:left}#tb thead th:first-child{text-align:left;padding-left:6px}
+#tb td{font-weight:600;font-size:14px}#tb .g{border-left:1px solid var(--line)}#tb td:last-child,#tb th:last-child{padding-right:6px}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style></head><body><main>
 <h1>Kulebane</h1>
+<div id="bar"><button type="button" id="back">‹ Tilbake</button><h2 id="vt"></h2></div>
 <p id="err" hidden></p>
+<section id="gear">
+<h2>Utstyr</h2>
+<details class="pick" id="l_r"><summary><span>Rifle</span><b id="cn_r"></b></summary><ul id="ul_r"></ul><button type="button" class="add" id="add_r">＋ Ny rifle</button></details>
+<select id="sel_r" hidden></select>
+<details class="pick" id="l_p"><summary><span>Patron</span><b id="cn_p"></b></summary><ul id="ul_p"></ul><button type="button" class="add" id="add_p">＋ Ny patron</button></details>
+<select id="sel_p" hidden></select>
+<div class="btns"><button type="button" id="v_r">Vis rifle ›</button><button type="button" id="v_p">Vis patron ›</button></div>
+</section>
 <section id="top">
 <h2>Skuddsituasjon</h2>
-<label for="sel_r">Rifle<select id="sel_r" class="prof"></select></label>
-<label for="sel_p">Patron<select id="sel_p" class="prof"></select></label>
 <label for="dn">Avstand (m)<input id="dn" class="num" type="text" inputmode="numeric" autocomplete="off" value="200"></label>
 <input id="d" type="range" aria-label="Avstand, glider" min="25" max="500" step="5" value="200">
-<small>Viser avstandsmåleren ferdig vinkelkompensert avstand, sett skuddvinkelen til 0.</small>
 <div id="f_s"></div>
-<details class="sub" id="wnow"><summary>Vær nå<br><small id="ws1"></small></summary><div id="f_v"></div><p><b>Hent fra MET Norway (Yr)</b></p>
-<label>Skyteretning (grader, 0 = nord)<input id="az" class="num" type="text" inputmode="decimal" placeholder="må fylles ut"></label>
-<label>Høyde over havet (m)<input id="alt" class="num" type="text" inputmode="decimal" placeholder="fra GPS"></label>
-<p><button id="wx" type="button">Hent vær der jeg er</button></p>
-<p class="dim" id="ws" role="status">Posisjonen sendes til api.met.no når du trykker.</p>
-<small>Værdata fra <a href="https://api.met.no/">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Trykk og vindretning er regnet om av appen.</small></details>
 </section>
+<details id="wnow"><summary>Vær nå<br><small id="ws1"></small></summary><div id="f_v"></div><div class="met"><div class="pair">
+<label>Skyteretning (°)<input id="az" class="num" type="text" inputmode="decimal" placeholder="0–360"></label>
+<label>Moh.<input id="alt" class="num" type="text" inputmode="decimal" placeholder="fra GPS"></label>
+</div>
+<button id="wx" type="button">Hent vær (Yr)</button>
+<p class="dim" id="ws" role="status"></p>
+<small>Sender posisjonen til <a href="https://api.met.no/">MET Norway</a>. Data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, omregnet.</small></div></details>
 <p id="cw" class="dim" role="status" hidden></p>
-<p id="nz" role="status" hidden>⚠ Ingen innskyting er registrert for denne kombinasjonen. Resultatene forutsetter innskutt på 100 m uten avvik, i været nå. Legg inn innskytingen under <b>Patron</b>.</p>
+<p id="nz" role="status" hidden>⚠ Ikke innskutt. Regner med 100 m uten avvik. <button type="button" id="nzb">Legg inn innskyting ›</button></p>
 <div id="out" style="display:grid;gap:14px">
 <section>
 <svg viewBox="-106 -106 212 212" role="img" aria-label="Treffpunkt på DFS-skiva for 100 meter"><g font-size="6" text-anchor="middle"><circle r="100" fill="#fff" stroke="#111" stroke-width=".8"/><circle r="40" fill="#111"/><circle r="5" fill="none" stroke="#fff" stroke-width=".8"/><circle r="10" fill="none" stroke="#fff" stroke-width=".8"/><circle r="20" fill="none" stroke="#fff" stroke-width=".8"/><circle r="30" fill="none" stroke="#fff" stroke-width=".8"/><circle r="40" fill="none" stroke="#111" stroke-width=".8"/><circle r="50" fill="none" stroke="#111" stroke-width=".8"/><circle r="60" fill="none" stroke="#111" stroke-width=".8"/><circle r="70" fill="none" stroke="#111" stroke-width=".8"/><circle r="80" fill="none" stroke="#111" stroke-width=".8"/><circle r="90" fill="none" stroke="#111" stroke-width=".8"/><text x="95" y="2.2" fill="#111">1</text><text x="-95" y="2.2" fill="#111">1</text><text x="0" y="97.2" fill="#111">1</text><text x="0" y="-92.8" fill="#111">1</text><text x="85" y="2.2" fill="#111">2</text><text x="-85" y="2.2" fill="#111">2</text><text x="0" y="87.2" fill="#111">2</text><text x="0" y="-82.8" fill="#111">2</text><text x="75" y="2.2" fill="#111">3</text><text x="-75" y="2.2" fill="#111">3</text><text x="0" y="77.2" fill="#111">3</text><text x="0" y="-72.8" fill="#111">3</text><text x="65" y="2.2" fill="#111">4</text><text x="-65" y="2.2" fill="#111">4</text><text x="0" y="67.2" fill="#111">4</text><text x="0" y="-62.8" fill="#111">4</text><text x="55" y="2.2" fill="#111">5</text><text x="-55" y="2.2" fill="#111">5</text><text x="0" y="57.2" fill="#111">5</text><text x="0" y="-52.8" fill="#111">5</text><text x="45" y="2.2" fill="#111">6</text><text x="-45" y="2.2" fill="#111">6</text><text x="0" y="47.2" fill="#111">6</text><text x="0" y="-42.8" fill="#111">6</text><text x="35" y="2.2" fill="#fff">7</text><text x="-35" y="2.2" fill="#fff">7</text><text x="0" y="37.2" fill="#fff">7</text><text x="0" y="-32.8" fill="#fff">7</text><text x="25" y="2.2" fill="#fff">8</text><text x="-25" y="2.2" fill="#fff">8</text><text x="0" y="27.2" fill="#fff">8</text><text x="0" y="-22.8" fill="#fff">8</text></g><circle id="dot" r="4" fill="var(--acc)" stroke="#fff" stroke-width="1"/></svg>
@@ -54,49 +83,49 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <div class="two"><div><div class="big" id="cv"></div><small id="pv"></small></div><div><div class="big" id="ch"></div><small id="ph"></small></div></div>
 <p class="dim" id="info"></p>
 </section>
-<section><h2>Point blank range</h2><p id="mp" style="margin:0 0 10px"></p><button type="button" id="adj">Jeg har justert siktet som foreslått</button><small id="adjm" role="status"></small></section>
-<section><h2>Kulebanetabell</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:8px"><label style="display:block;margin:0">Første avstand (m)<input id="ta" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Lengste avstand (m)<input id="tz" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Trinn (m)<input id="ts" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label></div><small id="dm" role="status"></small><div class="tw"><table id="tb"></table></div><small>cm i forhold til siktepunkt. + er høyt og høyre.</small></section>
+<section><h2>Point blank range</h2><p id="mp" style="margin:0 0 10px"></p><button type="button" id="adj">Siktet er justert</button><small id="adjm" role="status"></small></section>
+<section><h2>Kulebanetabell</h2><div class="rng"><label>Fra (m)<input id="ta" class="num" type="text" inputmode="numeric"></label><label>Til (m)<input id="tz" class="num" type="text" inputmode="numeric"></label><label>Trinn (m)<input id="ts" class="num" type="text" inputmode="numeric"></label></div><small id="dm" role="status"></small><div class="tw"><table id="tb"></table></div></section>
 </div>
-<details><summary>Rifle<br><small id="nsr"></small></summary>
+<details id="ed_r"><summary>Rediger rifle<br><small id="nsr"></small></summary>
+<h3>Detaljer</h3>
 <label for="pn_r">Navn<input type="text" id="pn_r" class="prof" autocomplete="off"></label>
-<div class="btns"><button type="button" id="new_r">Ny rifle (kopi)</button><button type="button" id="del_r">Slett rifle</button></div>
+<div class="btns" hidden><button type="button" id="new_r">Ny rifle (kopi)</button><button type="button" id="del_r">Slett rifle</button></div>
 <label for="cal_r">Kaliber<select id="cal_r" class="prof"></select></label>
 <label for="co_r" id="cow_r" hidden>Skriv kaliberet<input type="text" id="co_r" class="prof" autocomplete="off"></label>
-<h3>Detaljer</h3><label class="note" for="n_r">Beskrivelse og kaliber<textarea id="n_r" rows="1" placeholder="Merke, modell, kaliber"></textarea></label>
-<h3>Løp</h3><div id="f_b"></div><label for="n_l">Løpslengde (mm, kun til info)<input type="text" inputmode="decimal" id="n_l"></label>
-<h3>Kikkertsikte</h3><label class="note" for="n_s">Beskrivelse<textarea id="n_s" rows="1" placeholder="Merke, modell, forstørrelse, retikkel"></textarea></label><div id="f_k"></div>
-<small>Klikk: 0,1 mil = 1 cm per 100 m. ¼ MOA ≈ 0,73.</small>
+<label class="note" for="n_r">Beskrivelse<textarea id="n_r" rows="1" placeholder="Merke, modell"></textarea></label>
+<h3>Løp</h3><div id="f_b"></div><label for="n_l">Løpslengde (mm)<input type="text" inputmode="decimal" id="n_l"></label>
+<h3>Kikkertsikte</h3><label class="note" for="n_s">Beskrivelse<textarea id="n_s" rows="1" placeholder="Merke, modell"></textarea></label><div id="f_k"></div>
+<small>0,1 mil = 1 · ¼ MOA ≈ 0,73</small>
 </details>
-<details><summary>Patron<br><small id="nsp"></small></summary>
+<details id="ed_p"><summary>Patrondata og innskyting<br><small id="nsp"></small></summary>
+<h3>Detaljer</h3>
 <label for="pn_p">Navn<input type="text" id="pn_p" class="prof" autocomplete="off"></label>
-<div class="btns"><button type="button" id="new_p">Ny patron (kopi)</button><button type="button" id="del_p">Slett patron</button></div>
+<div class="btns" hidden><button type="button" id="new_p">Ny patron (kopi)</button><button type="button" id="del_p">Slett patron</button></div>
 <label for="cal_p">Kaliber<select id="cal_p" class="prof"></select></label>
 <label for="co_p" id="cow_p" hidden>Skriv kaliberet<input type="text" id="co_p" class="prof" autocomplete="off"></label>
-<p class="dim" id="hid" hidden></p><button type="button" id="all" hidden></button>
-<label class="note" for="n_p">Beskrivelse<textarea id="n_p" rows="1" placeholder="Fabrikat, kule, ladning, lotnummer"></textarea></label>
+<div id="hid" hidden></div>
+<label class="note" for="n_p">Beskrivelse<textarea id="n_p" rows="1" placeholder="Kule, ladning, lot"></textarea></label>
 <fieldset class="var" aria-label="Innskyting"><h3>Innskyting</h3><div id="f_z"></div>
-<button type="button" id="reg">Registrer innskytingen for denne kombinasjonen</button>
+<button type="button" id="reg">Registrer innskyting</button>
 <h3>Vær ved innskyting</h3><div id="f_w"></div>
-<p><button type="button" id="cp">Bruk «Vær nå» som innskytingsvær</button></p></fieldset>
-<h3>Kuledata</h3><div id="f_m"></div><p id="en" class="dim"></p>
+<p><button type="button" id="cp">Kopier «Vær nå»</button></p></fieldset>
+<h3>Kuledata</h3><div id="f_m"></div><div id="f_d"></div><p id="en" class="dim"></p>
 <h3>Stabilitet</h3><p id="sg" role="status"></p>
-<h3>Spinndrift</h3><div id="f_d"></div>
 </details>
 <details><summary>Sikkerhetskopi</summary>
-<p class="dim">Kopien har alle rifler, patroner, innskytinger og notater. Lagre teksten utenfor appen, for eksempel i Notater. Ta en ny kopi etter endringer.</p>
-<button type="button" id="bk">Kopier sikkerhetskopi</button>
-<label class="note" for="bkt">Sikkerhetskopi (lim inn her for å gjenopprette)<textarea id="bkt" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
-<p><button type="button" id="rs">Gjenopprett fra teksten</button></p>
+<button type="button" id="bk" style="margin-top:8px">Kopier sikkerhetskopi</button>
+<label class="note" for="bkt">Lim inn kopi her<textarea id="bkt" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
+<p><button type="button" id="rs">Gjenopprett</button></p>
 <p id="bkm" role="status"></p>
 </details>
-<p class="dim">Tallene som ligger inne er eksempler. Spinndrift er et grovt anslag. Innskytingen regnes med været den dagen, resten med været nå. MPBR og innskyting gjelder flat bane uten vind. Bekreft banen med prøveskyting før jakt.</p>
+<p class="dim">Bekreft banen med prøveskyting før jakt.</p>
 </main>
 <script>
 const T={"G7":[[0,0.1198],[0.05,0.1197],[0.1,0.1196],[0.15,0.1194],[0.2,0.1193],[0.25,0.1194],[0.3,0.1194],[0.35,0.1194],[0.4,0.1193],[0.45,0.1193],[0.5,0.1194],[0.55,0.1193],[0.6,0.1194],[0.65,0.1197],[0.7,0.1202],[0.725,0.1207],[0.75,0.1215],[0.775,0.1226],[0.8,0.1242],[0.825,0.1266],[0.85,0.1306],[0.875,0.1368],[0.9,0.1464],[0.925,0.166],[0.95,0.2054],[0.975,0.2993],[1,0.3803],[1.025,0.4015],[1.05,0.4043],[1.075,0.4034],[1.1,0.4014],[1.125,0.3987],[1.15,0.3955],[1.2,0.3884],[1.25,0.381],[1.3,0.3732],[1.35,0.3657],[1.4,0.358],[1.5,0.344],[1.55,0.3376],[1.6,0.3315],[1.65,0.326],[1.7,0.3209],[1.75,0.316],[1.8,0.3117],[1.85,0.3078],[1.9,0.3042],[1.95,0.301],[2,0.298],[2.05,0.2951],[2.1,0.2922],[2.15,0.2892],[2.2,0.2864],[2.25,0.2835],[2.3,0.2807],[2.35,0.2779],[2.4,0.2752],[2.45,0.2725],[2.5,0.2697],[2.55,0.267],[2.6,0.2643],[2.65,0.2615],[2.7,0.2588],[2.75,0.2561],[2.8,0.2533],[2.85,0.2506],[2.9,0.2479],[2.95,0.2451],[3,0.2424],[3.1,0.2368],[3.2,0.2313],[3.3,0.2258],[3.4,0.2205],[3.5,0.2154],[3.6,0.2106],[3.7,0.206],[3.8,0.2017],[3.9,0.1975],[4,0.1935],[4.2,0.1861],[4.4,0.1793],[4.6,0.173],[4.8,0.1672],[5,0.1618]],"G1":[[0,0.2629],[0.05,0.2558],[0.1,0.2487],[0.15,0.2413],[0.2,0.2344],[0.25,0.2278],[0.3,0.2214],[0.35,0.2155],[0.4,0.2104],[0.45,0.2061],[0.5,0.2032],[0.55,0.202],[0.6,0.2034],[0.7,0.2165],[0.725,0.223],[0.75,0.2313],[0.775,0.2417],[0.8,0.2546],[0.825,0.2706],[0.85,0.2901],[0.875,0.3136],[0.9,0.3415],[0.925,0.3734],[0.95,0.4084],[0.975,0.4448],[1,0.4805],[1.025,0.5136],[1.05,0.5427],[1.075,0.5677],[1.1,0.5883],[1.125,0.6053],[1.15,0.6191],[1.2,0.6393],[1.25,0.6518],[1.3,0.6589],[1.35,0.6621],[1.4,0.6625],[1.45,0.6607],[1.5,0.6573],[1.55,0.6528],[1.6,0.6474],[1.65,0.6413],[1.7,0.6347],[1.75,0.628],[1.8,0.621],[1.85,0.6141],[1.9,0.6072],[1.95,0.6003],[2,0.5934],[2.05,0.5867],[2.1,0.5804],[2.15,0.5743],[2.2,0.5685],[2.25,0.563],[2.3,0.5577],[2.35,0.5527],[2.4,0.5481],[2.45,0.5438],[2.5,0.5397],[2.6,0.5325],[2.7,0.5264],[2.8,0.5211],[2.9,0.5168],[3,0.5133],[3.1,0.5105],[3.2,0.5084],[3.3,0.5067],[3.4,0.5054],[3.5,0.504],[3.6,0.503],[3.7,0.5022],[3.8,0.5016],[3.9,0.501],[4,0.5006],[4.2,0.4998],[4.4,0.4995],[4.6,0.4992],[4.8,0.499],[5,0.4988]]};
-const F=[["model","Dragmodell","G7",["G7","G1"]],["bc7","BC (G7)",.29,.05,1.2],["bc1","BC (G1)",.57,.05,1.5],["v0","Utgangshastighet (m/s)",820,200,1500],["m","Kulevekt (g)",9.1,1,50],
-["sh","Siktehøyde (cm)",5,0,15],["z","Innskytingsavstand (m)",100,25,1000,1],["click","Klikk (cm per 100 m)",1,.05,10],["mx","Avvik på innskytingsavstand, + høyre (cm)",0,-200,200],["my","Avvik på innskytingsavstand, + høyt (cm)",0,-200,200],
-["W","Vindstyrke (m/s)",0,0,30],["wd","Vind fra (klokken: 12 = forfra, 3 = fra høyre)",3,0,12],["T","Temperatur (°C)",5,-40,50],["p","Lufttrykk på stedet (hPa)",1000,500,1100],["rh","Luftfuktighet (%)",70,0,100],["T0","Temperatur (°C) den dagen",5,-40,50],["p0","Lufttrykk (hPa) den dagen",1000,500,1100],["rh0","Luftfuktighet (%) den dagen",70,0,100],["ang","Skuddvinkel (grader)",0,-60,60],
-["tw","Riflestigning (tommer)",8,5,20],["dir","Dreieretning","Høyre",["Høyre","Venstre"]],["dia","Kulediameter (mm)",6.7,4,15],["len","Kulelengde (mm)",34.5,10,60],["vz","Treffområde, diameter (cm)",15,1,100]];
+const F=[["model","Dragmodell","G7",["G7","G1"]],["bc7","BC (G7)",.29,.05,1.2],["bc1","BC (G1)",.57,.05,1.5],["v0","V0 (m/s)",820,200,1500],["m","Kulevekt (g)",9.1,1,50],
+["sh","Siktehøyde (cm)",5,0,15],["z","Innskytingsavstand (m)",100,25,1000,1],["click","Klikk (cm per 100 m)",1,.05,10],["mx","Avvik høyre (cm)",0,-200,200],["my","Avvik høyt (cm)",0,-200,200],
+["W","Vind (m/s)",0,0,30],["wd","Vind fra (kl.)",3,0,12],["T","Temp. (°C)",5,-40,50],["p","Trykk (hPa)",1000,500,1100],["rh","Fukt (%)",70,0,100],["T0","Temperatur (°C)",5,-40,50],["p0","Lufttrykk (hPa)",1000,500,1100],["rh0","Luftfuktighet (%)",70,0,100],["ang","Skuddvinkel (°)",0,-60,60],
+["tw","Stigning (tommer)",8,5,20],["dir","Dreieretning","Høyre",["Høyre","Venstre"]],["dia","Kulediameter (mm)",6.7,4,15],["len","Kulelengde (mm)",34.5,10,60],["vz","Treffområde (cm)",8,1,100]];
 function calc(p){
  const tab=T[p.model],bc=p.model=="G1"?p.bc1:p.bc7;
  const air=(t,pr,rh)=>{const es=rh/100*6.112*Math.exp(17.62*t/(243.5+t)),K=t+273.15,rho=(pr-es)*100/(287.05*K)+es*100/(461.5*K);return{v:p.v0,rho,c:Math.sqrt(1.4*287.05*K/(1-.378*es/pr)),k:Math.PI*rho/(8*bc*703.07)}};
@@ -120,22 +149,21 @@ function calc(p){
 if(typeof document=="undefined"){const p={};F.forEach(f=>p[f[0]]=f[2]);const r=calc(p);console.log(r.at(300),r.at(500),r.near,r.far,r.z2,r.h100,r.toM,r.sg)}else{
 const $=i=>document.getElementById(i);
 const num=s=>{s=String(s).replace(/\s/g,"").replace(",",".").replace("−","-");return s===""?NaN:Number(s)},fmt=v=>v===null||Number.isNaN(v)?"":String(v).replace(".",",");let P={};F.forEach(f=>P[f[0]]=f[2]);
-try{const q=JSON.parse(localStorage.getItem("kb")||"{}");if(Object.keys(q).length&&!q.ver){if(q.mx===3&&q.my===2)q.mx=q.my=0;if(q.W===3)q.W=0}if("W" in q&&!("wd" in q)){q.wd=q.W<0?9:3;q.W=Math.abs(q.W)}Object.assign(P,q);for(const k of["T","p","rh"])if(k in q&&!(k+"0" in q))P[k+"0"]=q[k]}catch(e){}
-P.ver=2;
-let sync=()=>{};
+try{const q=JSON.parse(localStorage.getItem("kb")||"{}");if(Object.keys(q).length&&!q.ver){if(q.mx===3&&q.my===2)q.mx=q.my=0;if(q.W===3)q.W=0}if("W" in q&&!("wd" in q)){q.wd=q.W<0?9:3;q.W=Math.abs(q.W)}if(q.ver<3&&q.vz===15)q.vz=8;Object.assign(P,q);for(const k of["T","p","rh"])if(k in q&&!(k+"0" in q))P[k+"0"]=q[k]}catch(e){}
+P.ver=3;
+let sync=()=>{},chkOff=()=>{};
 const save=()=>{sync();try{localStorage.setItem("kb",JSON.stringify(P))}catch(x){}},WX=["W","wd","T","p","rh"];
 const RK=["tw","dir","sh","click"],PK=["m","v0","model","bc7","bc1","dia","len"],ZK=["z","mx","my","T0","p0","rh0"];let zreg=()=>{};
 const G={f_s:"ang vz",f_b:"tw dir",f_k:"sh click",f_z:"z mx my",f_w:"T0 p0 rh0",f_m:"m v0 model bc7 bc1",f_d:"dia len",f_v:"W wd T p rh"};
 for(const g in G)$(g).innerHTML=G[g].split(" ").map(k=>F.find(f=>f[0]==k)).map(f=>`<label for="i_${f[0]}">${f[1]}${Array.isArray(f[3])?`<select id="i_${f[0]}">${f[3].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" class="num" autocomplete="off" inputmode="${f[3]<0?"text":"decimal"}" id="i_${f[0]}">`}</label>`).join("");
-F.forEach(f=>{const e=$("i_"+f[0]);e.value=fmt(P[f[0]]);e.oninput=ev=>{adjOff();if(ZK.includes(f[0]))zreg();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent="Endret for hånd etter henting."}P[f[0]]=Array.isArray(f[3])?e.value:num(e.value);save();
+F.forEach(f=>{const e=$("i_"+f[0]);if(PK.includes(f[0]))e.addEventListener("input",()=>chkOff());e.value=fmt(P[f[0]]);e.oninput=ev=>{adjOff();if(ZK.includes(f[0]))zreg();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent=""}P[f[0]]=Array.isArray(f[3])?e.value:num(e.value);save();
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -145,32 +173,42 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}});
+const SL={W:["Vindstyrke, glider",0,20,.5],ang:["Skuddvinkel, glider",-45,45,1]};
+for(const k in SL){const[t,a,b,st]=SL[k],r=document.createElement("input");r.type="range";r.id="s_"+k;r.min=a;r.max=b;r.step=st;r.setAttribute("aria-label",t);$("i_"+k).parentElement.after(r);
+ r.oninput=()=>{const e=$("i_"+k);e.value=fmt(Number(r.value));e.oninput({})}}
+// vindretning som klokke: trykk eller dra, halve timer
+$("i_wd").parentElement.insertAdjacentHTML("afterend",`<svg id="clock" viewBox="-100 -100 200 200" role="slider" tabindex="0" aria-label="Vind fra, klokke" aria-valuemin="1" aria-valuemax="12"><circle r="96" class="face"/>${Array.from({length:12},(_,i)=>{const h=i+1,a=h*Math.PI/6;return`<text x="${(78*Math.sin(a)).toFixed(1)}" y="${(5.5-78*Math.cos(a)).toFixed(1)}">${h}</text>`}).join("")}<g id="arrow"><path d="M0 -62V-22"/><path class="tip" d="M0 -10L-10 -28H10Z"/></g><circle r="5" class="me"/></svg>`);
+const clock=$("clock"),setwd=h=>{h=((Math.round(h*2)/2)%12+12)%12||12;const e=$("i_wd");e.value=fmt(h);e.oninput({})};
+const aim=ev=>{const b=clock.getBoundingClientRect(),x=ev.clientX-b.left-b.width/2,y=ev.clientY-b.top-b.height/2;if(Math.hypot(x,y)>8)setwd(Math.atan2(x,-y)*6/Math.PI)};
+clock.onpointerdown=ev=>{clock.setPointerCapture(ev.pointerId);aim(ev)};clock.onpointermove=ev=>{if(clock.hasPointerCapture(ev.pointerId))aim(ev)};
+clock.onkeydown=ev=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[ev.key];if(d&&Number.isFinite(P.wd)){ev.preventDefault();setwd(P.wd+d)}};
+const slide=()=>{for(const k in SL)if(Number.isFinite(P[k]))$("s_"+k).value=P[k];
+ if(Number.isFinite(P.wd)){$("arrow").setAttribute("transform",`rotate(${P.wd*30})`);clock.setAttribute("aria-valuenow",P.wd)}};
 $("cp").onclick=()=>{for(const k of["T","p","rh"]){const e=$("i_"+k+"0");e.value=$("i_"+k).value;e.oninput()}};
-let R,armed=0;const adjOff=()=>{armed=0;$("adj").textContent="Jeg har justert siktet som foreslått";$("adjm").textContent=""};
-$("adj").onclick=()=>{if(!armed){armed=1;$("adj").textContent="Trykk igjen for å bekrefte";$("adjm").textContent="Gammelt avvik slettes, og været nå lagres som innskytingsvær.";return}
+let R,armed=0;const adjOff=()=>{armed=0;$("adj").textContent="Siktet er justert";$("adjm").textContent=""};
+$("adj").onclick=()=>{if(!armed){armed=1;$("adj").textContent="Trykk igjen for å bekrefte";$("adjm").textContent="Sletter avvik og lagrer været.";return}
  const z=R.z2,set=(k,v)=>{const e=$("i_"+k);e.value=fmt(v);e.oninput()};
  set("z",z);set("mx",0);set("my",0);for(const k of["T","p","rh"])set(k+"0",P[k]);
- $("adjm").textContent=`Innskytingen er satt til ${z} m. Prøveskyt og legg inn målt avvik.`};
-const wxText=()=>{const w=P.wx;if(!w)return"Eksempelverdier, ikke hentet eller satt";
+ $("adjm").textContent=`Satt til ${z} m. Prøveskyt.`};
+const wxText=()=>{const w=P.wx;if(!w)return"eksempel";
  const d=new Date(w.t),age=(Date.now()-w.t)/36e5,when=d.toLocaleString("no",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
- return(age>3?"⚠ Gammelt vær. ":"")+(w.src=="MET"?`Fra MET ${when}${w.s!==undefined?`, skyteretning ${w.az}°`:""}${w.hand?", endret for hånd":""}`:`Satt for hånd ${when}`)};
+ return(age>3?"⚠ gammelt, ":"")+(w.src=="MET"?"MET ":"manuelt ")+when+(w.src=="MET"&&w.hand?", endret":"")};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("out").hidden)
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -180,55 +218,55 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()});
 const n=(x,d=1)=>{const r=+x.toFixed(d)||0;return(r>0?"+":"")+fmt(r.toFixed(d))};
 function show(){const x=num($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1000;$("dn").classList.toggle("bad",!ok);
  if(!R||$("out").hidden)return;
  $("dot").style.display=ok?"":"none";
- if(!ok){$("cv").textContent=$("ch").textContent="–";$("pv").textContent=$("ph").textContent="";$("sc").textContent="";$("info").textContent="Skriv en avstand i hele meter, fra 1 til 1000.";return}
+ if(!ok){$("cv").textContent=$("ch").textContent="–";$("pv").textContent=$("ph").textContent="";$("sc").textContent="";$("info").textContent="Avstand: 1–1000 m.";return}
  const a=R.at(x);
  const d=Math.hypot(a.h,a.v),out=d>30,f=(out?30/d:1)*10/3;
  $("dot").setAttribute("cx",a.h*f);$("dot").setAttribute("cy",-a.v*f);$("dot").setAttribute("fill",out?"none":"var(--acc)");$("dot").setAttribute("stroke",out?"var(--acc)":"#fff");$("dot").setAttribute("stroke-width",out?2:1);
- $("sc").textContent=out?`⚠ Utenfor skiva: ${Math.round(d)} cm fra sentrum. Ringen i kanten viser retningen.`:"DFS-skive 100 m";
+ $("sc").textContent=out?`⚠ Utenfor skiva: ${Math.round(d)} cm`:"DFS-skive 100 m";
  $("cv").textContent=(a.cu>=0?"↑ ":"↓ ")+Math.abs(Math.round(a.cu));$("ch").textContent=(a.cr>=0?"→ ":"← ")+Math.abs(Math.round(a.cr));
- $("pv").textContent="klikk. Treff "+n(a.v)+" cm";$("ph").textContent="klikk. Treff "+n(a.h)+" cm";
+ $("pv").textContent="klikk · "+n(a.v)+" cm";$("ph").textContent="klikk · "+n(a.h)+" cm";
  $("info").textContent=`${Math.round(a.vel)} m/s, ${Math.round(a.E)} J`;
- $("en").textContent=`Munningsenergi: ${Math.round(.0005*P.m*P.v0**2)} J`;
- $("sg").textContent=`Gyrostabilitet ved munningen: Sg ${fmt(R.sg.toFixed(2))} (${R.sg<1?"ustabil":R.sg<1.4?"marginal":"stabil"}).`}
-function run(){unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of["bc1","bc7"])$("i_"+k).parentElement.hidden=k==off;
+ $("en").textContent=`Munningsenergi ${Math.round(.0005*P.m*P.v0**2)} J`;
+ $("sg").textContent=`Sg ${fmt(R.sg.toFixed(2))} (${R.sg<1?"ustabil":R.sg<1.4?"marginal":"stabil"}).`}
+function run(){slide();unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of["bc1","bc7"])$("i_"+k).parentElement.hidden=k==off;
  const bad=F.filter(f=>{if(f[0]==off)return false;const v=P[f[0]],ok=Array.isArray(f[3])?f[3].includes(v):Number.isFinite(v)&&v>=f[3]&&v<=f[4]&&(!f[5]||Number.isInteger(v));$("i_"+f[0]).classList.toggle("bad",!ok);return!ok});
  $("err").hidden=!bad.length;$("out").hidden=!!bad.length;
- if(bad.length){calib();$("err").textContent="Sjekk: "+bad.map(f=>f[1]+(f[3].length?"":` (${f[3]} til ${f[4]}${f[5]?", heltall":""})`)).join("; ");return}
+ if(bad.length){if(!calib())$("err").textContent="Sjekk: "+bad.map(f=>f[1]+(f[3].length?"":` (${f[3]} til ${f[4]}${f[5]?", heltall":""})`)).join("; ");return}
  if(calib())return;
  R=calc(P);show();
- $("ws1").textContent=`${fmt(P.T)} °C, ${fmt(P.p)} hPa, ${fmt(P.rh)} %, vind ${fmt(P.W)} m/s fra kl. ${fmt(P.wd)}. ${wxText()}`;
+ $("ws1").textContent=`${fmt(P.T)} °C, ${fmt(P.p)} hPa, ${fmt(P.rh)} %, ${fmt(P.W)} m/s kl. ${fmt(P.wd)} · ${wxText()}`;
  const dirs=(v,a,b)=>{const k=Math.round(v);return k?`${Math.abs(k)} klikk ${k>0?a:b}`:""},adj=[dirs(R.toM,"opp","ned"),dirs(R.side,"til høyre","til venstre")].filter(Boolean).join(" og ");
  const good=R.far&&R.near>=0;
- $("mp").innerHTML=good?`<span class="big">${R.far} m</span><br>Korteste hold ${R.near} m. Forslag: innskutt på ${R.z2??"–"} m (${n(R.h100)} cm på 100 m). Fra dagens innskyting: ${adj||"ingen justering"}.`:"Kan ikke beregnes innen 1000 m.";
+ $("mp").innerHTML=good?`<span class="big">${R.far} m</span><br>${R.near>0?`Fra ${R.near} m. `:""}Innskyting ${R.z2??"–"} m (${n(R.h100)} cm på 100 m)${adj?`: ${adj}`:""}.`:"Kan ikke beregnes.";
  $("adj").hidden=!(good&&R.z2>=25&&R.z2<=1000&&(adj||P.z!==R.z2));
- let h="<tr><th>m</th><th>m/s</th><th>J</th><th>Høyde</th><th>Side</th><th>Klikk ↑</th><th>Klikk →</th></tr>";
+ let h='<thead><tr><th rowspan="2">m</th><th colspan="2" class="g">Klikk</th><th colspan="2" class="g">Treff (cm)</th><th class="g h">Hastighet</th><th class="h">Energi</th></tr><tr><th class="g">høyde</th><th>side</th><th class="g">høyde</th><th>side</th><th class="g">m/s</th><th>J</th></tr></thead><tbody>';
+ const clk=(v,a,b)=>{const k=Math.round(v);return k?`${k>0?a:b} ${Math.abs(k)}`:"0"};
  const [a0,a1,st]=["ta","tz","ts"].map(k=>num($(k).value)),ok=[a0,a1,st].every(Number.isInteger)&&a0>=1&&a1<=1000&&a0<=a1&&st>=5;
  const ds=[];if(ok){for(let x=a0;x<=a1;x+=st)ds.push(x);if(ds[ds.length-1]!==a1)ds.push(a1)}
- $("dm").textContent=ok?"":"Bruk hele meter: første avstand minst 1, lengste høyst 1000 og ikke under første, trinn minst 5.";
- for(const x of ds){const a=R.at(x);h+=`<tr><td>${x}</td><td>${Math.round(a.vel)}</td><td>${Math.round(a.E)}</td><td>${n(a.v)}</td><td>${n(a.h)}</td><td>${n(a.cu,0)}</td><td>${n(a.cr,0)}</td></tr>`}
- $("tb").innerHTML=h}
+ $("dm").textContent=ok?"":"1–1000 m, trinn minst 5.";
+ for(const x of ds){const a=R.at(x);h+=`<tr><th scope="row">${x}</th><td class="g k">${clk(a.cu,"↑","↓")}</td><td class="k">${clk(a.cr,"→","←")}</td><td class="g">${n(a.v)}</td><td>${n(a.h)}</td><td class="g">${Math.round(a.vel)}</td><td class="d">${Math.round(a.E)}</td></tr>`}
+ $("tb").innerHTML=h+"</tbody>"}
 let tv={ta:50,tz:600,ts:50};try{Object.assign(tv,JSON.parse(localStorage.getItem("kbt")||"{}"))}catch(e){}
 for(const k in tv){$(k).value=tv[k];$(k).oninput=()=>{tv[k]=$(k).value;try{localStorage.setItem("kbt",JSON.stringify(tv))}catch(e){}if(!$("out").hidden)
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -238,13 +276,13 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}}
 const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_r","n_s","n_l"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
 const pick=ks=>Object.fromEntries(ks.map(k=>[k,P[k]])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -256,30 +294,86 @@ if(!S||!S.r||!S.r.length||!S.p||!S.p.length){
 const cur=k=>S[k].find(o=>o.id===S["a"+k])||S[k][0],key=()=>cur("r").id+"|"+cur("p").id;
 const store=()=>{try{localStorage.setItem("kbS",JSON.stringify(S))}catch(e){}};
 sync=()=>{Object.assign(cur("r").v,pick(RK));Object.assign(cur("p").v,pick(PK));if(S.z[key()])S.z[key()]=pick(ZK);store()};
+chkOff=()=>{if(cur("p").chk){delete cur("p").chk;store();
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
+ navigator.geolocation.getCurrentPosition(async g=>{try{
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
+  const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
+  if(!r.ok)throw Error("svar "+r.status);
+  const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
+  const T=d.air_temperature,p=d.air_pressure_at_sea_level*Math.exp(-9.80665*alt/(287.05*(T+273.15+.00325*alt)));
+  const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
+  const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
+  if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
+  P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+ if($("az").value===""||!(az>=0&&az<=360))return;
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
+run()}};
 zreg=()=>{if(!S.z[key()])S.z[key()]={}};
 const put=(k,v)=>{P[k]=v;$("i_"+k).value=fmt(v)};
 function unz(){const none=!S.z[key()];$("nz").hidden=!none;$("reg").hidden=!none;
  if(none){put("T0",P.T);put("p0",P.p);put("rh0",P.rh)}}
 const CALS=[".22 LR",".222 Rem",".223 Rem","5,6x52R",".22-250 Rem",".243 Win",".25-06 Rem","6,5x47 Lapua","6,5 Creedmoor","6,5x55","6,5x65 RWS",".270 Win",".270 WSM","7x57","7x64","7x65R","7 mm-08 Rem","7 mm PRC","7 mm Rem Mag",".308 Win",".30-06 Sprg",".30 R Blaser",".300 WSM",".300 Win Mag",".300 PRC","8x57 JS","8x57 JRS",".338 Win Mag",".338 Lapua Mag","9,3x57","9,3x62","9,3x74R",".375 H&H Mag"];
-let all=false;const other={r:false,p:false};
+const other={r:false,p:false};
 const nk=c=>c.toLowerCase().replace(/\s/g,"").replace(/\./g,",").replace(/×/g,"x");
-const fits=o=>{const rc=cur("r").cal;return!rc||!o.cal||o.cal===rc};
+const fits=o=>{const rc=cur("r").cal;return!rc||o.cal===rc},noPat=()=>!S.p.some(fits);
+const calOpts=(c,own,extra)=>{c.textContent="";c.add(new Option("Velg kaliber",""));for(const x of[...CALS,...own])c.add(new Option(x,x));if(extra)c.add(new Option("Annet …","__"))};
 const names=()=>{const rc=cur("r").cal,own=[...new Set([...S.r,...S.p].map(o=>o.cal).filter(c=>c&&!CALS.includes(c)))];
  for(const k of["r","p"]){const e=$("sel_"+k);e.textContent="";
-  for(const o of S[k]){if(k=="p"&&!all&&!fits(o)&&o.id!==cur("p").id)continue;
-   const tag=k!="p"||!rc?"":!o.cal?" (kaliber mangler)":o.cal!==rc?` (${o.cal})`:"";e.add(new Option((o.name||WORD[k])+tag,o.id))}
-  e.value=cur(k).id;$("del_"+k).disabled=S[k].length<2;
-  const c=$("cal_"+k);c.textContent="";c.add(new Option("Velg kaliber",""));for(const x of[...CALS,...own])c.add(new Option(x,x));c.add(new Option("Annet …","__"));
+  for(const o of S[k])if(k=="r"||fits(o))e.add(new Option(o.name||WORD[k],o.id));
+  if(k=="p"&&noPat())e.add(new Option(`Ingen patron i ${rc}`,""));
+  e.value=k=="p"&&noPat()?"":cur(k).id;$("del_"+k).disabled=S[k].length<2;
+  const c=$("cal_"+k);calOpts(c,own,true);
   c.value=other[k]?"__":cur(k).cal||"";$("cow_"+k).hidden=!other[k]}
- const n=S.p.filter(o=>!fits(o)).length;$("hid").hidden=$("all").hidden=!n;
- $("hid").textContent=all?"Alle patroner vises.":`Skjult i listen: ${n} ${n>1?"patroner":"patron"} i annet kaliber.`;$("all").textContent=all?"Vis bare rett kaliber":"Vis alle patroner";
- $("nsr").textContent=cur("r").name+(rc?", "+rc:"");$("nsp").textContent=cur("p").name+(cur("p").cal?", "+cur("p").cal:"")};
-function match(){if(fits(cur("p")))return;const rc=cur("r").cal,m=S.p.find(o=>o.cal===rc)||S.p.find(o=>!o.cal);if(m)S.ap=m.id}
-function calib(){const r=cur("r").cal,p=cur("p").cal,bad=!!(r&&p&&r!==p);
- $("cw").hidden=!!(r&&p);$("cw").textContent=`⚠ Kaliber er ikke valgt for ${!r&&!p?"rifle og patron":!r?"rifla":"patronen"}, så de sjekkes ikke mot hverandre.`;
- if(bad){$("out").hidden=true;$("nz").hidden=true;$("reg").hidden=true;$("err").hidden=false;
-  $("err").textContent=`⚠ Feil kaliber: rifla er ${r}, patronen er ${p}. Velg en annen patron, eller lag en ny under Patron.`}
+ const none=noPat(),box=$("hid"),hidden=S.p.filter(o=>!fits(o));
+ for(const el of $("cal_p").closest("details").children)if(el.tagName!="SUMMARY"&&el!==box&&!el.classList.contains("btns"))el.hidden=none||(el.id=="cow_p"&&!other.p);
+ $("del_p").hidden=none;
+ box.textContent="";box.hidden=!hidden.length;
+ if(hidden.length){const h=document.createElement("p");h.className="dim";h.textContent="Andre kalibre:";box.append(h);
+  for(const o of hidden){const l=document.createElement("label"),c=document.createElement("select");c.className="prof";calOpts(c,own,false);c.value=o.cal||"";
+   c.setAttribute("aria-label","Kaliber for "+o.name);l.append(o.name||WORD.p,c);c.onchange=()=>{o.cal=c.value;store();load()};box.append(l)}}
+ $("nsr").textContent=cur("r").name+(rc?", "+rc:"");$("nsp").textContent=none?"ingen i "+rc:cur("p").name+(cur("p").cal?", "+cur("p").cal:"");lists()};
+function match(){if(fits(cur("p")))return;const m=S.p.find(fits);if(m)S.ap=m.id}
+function calib(){const r=cur("r").cal,p=cur("p").cal,bad=!!r&&r!==p,cp=cur("p").chk;
+ $("cw").hidden=!!(r&&p)&&!cp;$("cw").textContent=cp?`⚠ Kuledata kopiert fra ${cp}. Rett dem.`:r?"":`⚠ Velg kaliber for rifla.`;
+ if(!r&&!cp)$("cw").hidden=false;
+ if(bad){$("out").hidden=true;$("nz").hidden=true;$("reg").hidden=true;$("cw").hidden=true;$("err").hidden=false;
+  $("err").textContent=`⚠ Ingen patron i ${r}.`}
  return bad}
+let menu="",sure=false;
+let backY=0;const main=document.querySelector("main");
+const edit=k=>{$("l_"+k).open=false;if(!main.dataset.view)backY=scrollY;main.dataset.view=k;$("ed_"+k).open=true;$("vt").textContent=k=="r"?"Rifle":"Patron";scrollTo(0,0)};
+$("back").onclick=()=>{delete main.dataset.view;menu="";lists();scrollTo(0,backY)};
+for(const k of["r","p"])$("v_"+k).onclick=()=>edit(k);$("nzb").onclick=()=>edit("p");
+const choose=(k,id)=>{$("sel_"+k).value=id;$("sel_"+k).onchange()};
+function remove(k,id){S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];
+ const gone=S["a"+k]===id;if(gone){S["a"+k]=S[k][0].id}load(k=="p"&&!gone)}
+function lists(){for(const k of["r","p"]){const ul=$("ul_"+k),none=k=="p"&&noPat();ul.textContent="";
+ $("cn_"+k).textContent=none?"Ingen i "+cur("r").cal:cur(k).name||WORD[k];
+ for(const o of S[k]){if(k=="p"&&!fits(o))continue;
+  const li=document.createElement("li"),btn=(t,c,f)=>{const b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.onclick=f;return b};
+  if(o.id===cur(k).id)li.className="on";
+  const nm=btn(o.name||WORD[k],"name",()=>{menu="";$("l_"+k).open=false;choose(k,o.id)}),sub=document.createElement("small"),v=o.v;
+  sub.textContent=[o.cal,k=="p"&&v.m?fmt(v.m)+" g":"",k=="p"&&v.v0?fmt(v.v0)+" m/s":""].filter(Boolean).join(" · ");nm.append(sub);
+  const id=k+o.id,more=btn("⋮","more",()=>{menu=menu===id?"":id;sure=false;lists()});more.setAttribute("aria-label","Valg for "+(o.name||WORD[k]));
+  li.append(nm,more);
+  if(menu===id){const m=document.createElement("div");m.className="menu";
+   const del=btn(sure?"Bekreft sletting":"Slett","",()=>{if(!sure){sure=true;return lists()}menu="";sure=false;remove(k,o.id)});del.disabled=S[k].length<2;
+   m.append(btn("Rediger","",()=>{menu="";choose(k,o.id);edit(k)}),btn("Kopier","",()=>{menu="";choose(k,o.id);edit(k);$("new_"+k).onclick()}),del);li.append(m)}
+  ul.append(li)}
+ const h=k=="p"?S.p.filter(o=>!fits(o)).length:0;
+ if(h){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="name";b.textContent=`Skjult: ${h} med annet/uten kaliber`;b.onclick=()=>{edit("p");$("hid").scrollIntoView({block:"center"})};li.append(b);ul.append(li)}}}
+for(const k of["r","p"])$("add_"+k).onclick=()=>{edit(k);$("new_"+k).onclick()};
 const disarm=()=>{for(const k of["r","p"]){const b=$("del_"+k);b.dataset.armed="";b.textContent="Slett "+WORD[k].toLowerCase()}};
 function load(keep){S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
  const z=S.z[key()]||{z:100,mx:0,my:0};
@@ -290,20 +384,20 @@ for(const k of["r","p"]){
  $("sel_"+k).onchange=()=>{S["a"+k]=$("sel_"+k).value;load(k=="p")};
  $("pn_"+k).oninput=()=>{cur(k).name=$("pn_"+k).value;store();names()};
  for(const i of NT[k])$(i).oninput=()=>{cur(k).t[i]=$(i).value;store()};
- $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t},cal:(k=="p"&&cur("r").cal)||c.cal||""};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
+ $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t},cal:(k=="p"&&cur("r").cal)||c.cal||""};
+  if(k=="p"){if(cur("r").cal&&c.cal!==cur("r").cal)o.chk=`${c.name} (${c.cal||"uten kaliber"})`;else delete o.chk};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
  $("del_"+k).onclick=()=>{const b=$("del_"+k);if(S[k].length<2)return;
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Trykk igjen for å slette";return}
   const id=cur(k).id;S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];S["a"+k]=S[k][0].id;load()}}
 for(const k of["r","p"]){
  const set=v=>{cur(k).cal=v;store();if(k=="r"){load()}else{names();
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -313,26 +407,24 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}};
  $("cal_"+k).onchange=()=>{const v=$("cal_"+k).value;other[k]=v=="__";if(other[k]){$("cow_"+k).hidden=false;$("co_"+k).value="";$("co_"+k).focus()}else set(v)};
  $("co_"+k).onchange=()=>{const t=$("co_"+k).value.trim();if(!t)return;other[k]=false;set(CALS.find(c=>nk(c)===nk(t))||t)}}
-$("all").onclick=()=>{all=!all;names()};
 $("reg").onclick=()=>{zreg();save();
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -342,17 +434,17 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()};
 load();
 const SH=["vz","ang","W","wd","T","p","rh"],msg=t=>$("bkm").textContent=t;let pending=null;
-const calm=()=>{pending=null;$("rs").textContent="Gjenopprett fra teksten"};
+const calm=()=>{pending=null;$("rs").textContent="Gjenopprett"};
 const count=b=>`${b.S.r.length} ${b.S.r.length>1?"rifler":"rifle"}, ${b.S.p.length} ${b.S.p.length>1?"patroner":"patron"}, ${Object.keys(b.S.z).length} innskyting${Object.keys(b.S.z).length==1?"":"er"}`;
 $("bk").onclick=async()=>{calm();save();const b={app:"kulebane",v:1,dato:new Date().toISOString(),S,felles:{...pick(SH),wx:P.wx},tabell:tv};
  const t=$("bkt"),txt=JSON.stringify(b);t.value=txt;
@@ -373,13 +465,12 @@ $("d").oninput=()=>{$("dn").value=$("d").value;show()};
 $("dn").oninput=()=>{const x=num($("dn").value);if(x>=1)$("d").value=x;show()};$("dn").onfocus=()=>$("dn").select();
 
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
- if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
- if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
- s("Henter posisjon …");
+ if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
+ if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
+ s("Henter …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
   const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
-  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
-  s("Henter vær …");
+  if(alt===null||!Number.isFinite(alt))return s("Fyll inn moh.");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
   if(!r.ok)throw Error("svar "+r.status);
   const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
@@ -389,13 +480,13 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
   for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
- }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
- x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+  s(`Hentet ${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}, ${Math.round(alt)} moh.`);
+ }catch(x){s("Fikk ikke vær ("+x.message+").")}},
+ x=>s("Fikk ikke posisjon ("+x.message+")."),{enableHighAccuracy:true,timeout:20000})};
 $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
- $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+ $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
