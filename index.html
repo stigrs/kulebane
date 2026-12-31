@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}summary{font-weight:
 small,.dim{color:var(--dim);font-size:13px}
 input[type=range]{width:100%;accent-color:var(--acc);height:36px}
 label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;font-size:14px}
-input[type=number],select{width:104px;font-size:16px;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;text-align:right}
+input.num,select{width:104px;font-size:16px;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;text-align:right}
 input.bad{border-color:var(--acc);border-width:2px}
 svg{display:block;width:100%;max-width:320px;margin:auto}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font:13px ui-monospace,Menlo,monospace}
@@ -34,13 +34,13 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <h2>Skuddsituasjon</h2>
 <label for="sel_r">Rifle<select id="sel_r" class="prof"></select></label>
 <label for="sel_p">Patron<select id="sel_p" class="prof"></select></label>
-<label for="dn">Avstand (m)<input id="dn" type="number" inputmode="numeric" min="1" max="1000" value="200"></label>
+<label for="dn">Avstand (m)<input id="dn" class="num" type="text" inputmode="numeric" autocomplete="off" value="200"></label>
 <input id="d" type="range" aria-label="Avstand, glider" min="25" max="500" step="5" value="200">
 <small>Viser avstandsmåleren ferdig vinkelkompensert avstand, sett skuddvinkelen til 0.</small>
 <div id="f_s"></div>
 <details class="sub" id="wnow"><summary>Vær nå<br><small id="ws1"></small></summary><div id="f_v"></div><p><b>Hent fra MET Norway (Yr)</b></p>
-<label>Skyteretning (grader, 0 = nord)<input id="az" type="number" inputmode="decimal" placeholder="må fylles ut"></label>
-<label>Høyde over havet (m)<input id="alt" type="number" inputmode="decimal" placeholder="fra GPS"></label>
+<label>Skyteretning (grader, 0 = nord)<input id="az" class="num" type="text" inputmode="decimal" placeholder="må fylles ut"></label>
+<label>Høyde over havet (m)<input id="alt" class="num" type="text" inputmode="decimal" placeholder="fra GPS"></label>
 <p><button id="wx" type="button">Hent vær der jeg er</button></p>
 <p class="dim" id="ws" role="status">Posisjonen sendes til api.met.no når du trykker.</p>
 <small>Værdata fra <a href="https://api.met.no/">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Trykk og vindretning er regnet om av appen.</small></details>
@@ -54,7 +54,7 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <p class="dim" id="info"></p>
 </section>
 <section><h2>Point blank range</h2><p id="mp" style="margin:0 0 10px"></p><button type="button" id="adj">Jeg har justert siktet som foreslått</button><small id="adjm" role="status"></small></section>
-<section><h2>Kulebanetabell</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:8px"><label style="display:block;margin:0">Første avstand (m)<input id="ta" type="number" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Lengste avstand (m)<input id="tz" type="number" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Trinn (m)<input id="ts" type="number" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label></div><small id="dm" role="status"></small><div class="tw"><table id="tb"></table></div><small>cm i forhold til siktepunkt. + er høyt og høyre.</small></section>
+<section><h2>Kulebanetabell</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:8px"><label style="display:block;margin:0">Første avstand (m)<input id="ta" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Lengste avstand (m)<input id="tz" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label><label style="display:block;margin:0">Trinn (m)<input id="ts" class="num" type="text" inputmode="numeric" style="box-sizing:border-box;width:100%;margin-top:4px;text-align:left"></label></div><small id="dm" role="status"></small><div class="tw"><table id="tb"></table></div><small>cm i forhold til siktepunkt. + er høyt og høyre.</small></section>
 </div>
 <details><summary>Rifle<br><small id="nsr"></small></summary>
 <label for="pn_r">Navn<input type="text" id="pn_r" class="prof" autocomplete="off"></label>
@@ -112,21 +112,22 @@ function calc(p){
  return{at,far,near,z2,h100:H[100]*100,side:-eh*10/p.click,toM:(H[100]*100-((flat.y[100]+100*tn)*100+ev*10))/p.click,sg}
 }
 if(typeof document=="undefined"){const p={};F.forEach(f=>p[f[0]]=f[2]);const r=calc(p);console.log(r.at(300),r.at(500),r.near,r.far,r.z2,r.h100,r.toM,r.sg)}else{
-const $=i=>document.getElementById(i);let P={};F.forEach(f=>P[f[0]]=f[2]);
+const $=i=>document.getElementById(i);
+const num=s=>{s=String(s).replace(/\s/g,"").replace(",",".").replace("−","-");return s===""?NaN:Number(s)},fmt=v=>v===null||Number.isNaN(v)?"":String(v).replace(".",",");let P={};F.forEach(f=>P[f[0]]=f[2]);
 try{const q=JSON.parse(localStorage.getItem("kb")||"{}");if(Object.keys(q).length&&!q.ver){if(q.mx===3&&q.my===2)q.mx=q.my=0;if(q.W===3)q.W=0}if("W" in q&&!("wd" in q)){q.wd=q.W<0?9:3;q.W=Math.abs(q.W)}Object.assign(P,q);for(const k of["T","p","rh"])if(k in q&&!(k+"0" in q))P[k+"0"]=q[k]}catch(e){}
 P.ver=2;
 let sync=()=>{};
 const save=()=>{sync();try{localStorage.setItem("kb",JSON.stringify(P))}catch(x){}},WX=["W","wd","T","p","rh"];
 const RK=["tw","dir","sh","click"],PK=["m","v0","model","bc7","bc1","dia","len"],ZK=["z","mx","my","T0","p0","rh0"];let zreg=()=>{};
 const G={f_s:"ang vz",f_b:"tw dir",f_k:"sh click",f_z:"z mx my",f_w:"T0 p0 rh0",f_m:"m v0 model bc7 bc1",f_d:"dia len",f_v:"W wd T p rh"};
-for(const g in G)$(g).innerHTML=G[g].split(" ").map(k=>F.find(f=>f[0]==k)).map(f=>`<label for="i_${f[0]}">${f[1]}${Array.isArray(f[3])?`<select id="i_${f[0]}">${f[3].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="number" step="any" inputmode="${f[3]<0?"text":"decimal"}" id="i_${f[0]}">`}</label>`).join("");
-F.forEach(f=>{const e=$("i_"+f[0]);e.value=P[f[0]];e.oninput=ev=>{adjOff();if(ZK.includes(f[0]))zreg();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent="Endret for hånd etter henting."}P[f[0]]=Array.isArray(f[3])?e.value:e.value.trim()===""?NaN:Number(e.value.replace(",","."));save();
-$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
+for(const g in G)$(g).innerHTML=G[g].split(" ").map(k=>F.find(f=>f[0]==k)).map(f=>`<label for="i_${f[0]}">${f[1]}${Array.isArray(f[3])?`<select id="i_${f[0]}">${f[3].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" class="num" autocomplete="off" inputmode="${f[3]<0?"text":"decimal"}" id="i_${f[0]}">`}</label>`).join("");
+F.forEach(f=>{const e=$("i_"+f[0]);e.value=fmt(P[f[0]]);e.oninput=ev=>{adjOff();if(ZK.includes(f[0]))zreg();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent="Endret for hånd etter henting."}P[f[0]]=Array.isArray(f[3])?e.value:num(e.value);save();
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
  if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
  s("Henter posisjon …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
-  const c=g.coords,alt=$("alt").value!==""?Number($("alt").value):c.altitude;
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
   if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
   s("Henter vær …");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
@@ -136,32 +137,32 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
   const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
   const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
-  for(const k in v){const el=$("i_"+k);el.value=v[k];el.oninput()}
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${v.T} °C, ${v.p} hPa, ${v.rh} %, vind ${d.wind_speed} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${v.wd} sett i skyteretningen. ${Math.round(alt)} moh.`);
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
  }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
  x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
-$("az").oninput=()=>{const w=P.wx,az=Number($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
- const el=$("i_wd");el.value=Math.round(((w.d-az)%360+360)%360/3)/10||12;w.az=az;el.oninput();
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
 run()}});
 $("cp").onclick=()=>{for(const k of["T","p","rh"]){const e=$("i_"+k+"0");e.value=$("i_"+k).value;e.oninput()}};
 let R,armed=0;const adjOff=()=>{armed=0;$("adj").textContent="Jeg har justert siktet som foreslått";$("adjm").textContent=""};
 $("adj").onclick=()=>{if(!armed){armed=1;$("adj").textContent="Trykk igjen for å bekrefte";$("adjm").textContent="Gammelt avvik slettes, og været nå lagres som innskytingsvær.";return}
- const z=R.z2,set=(k,v)=>{const e=$("i_"+k);e.value=v;e.oninput()};
+ const z=R.z2,set=(k,v)=>{const e=$("i_"+k);e.value=fmt(v);e.oninput()};
  set("z",z);set("mx",0);set("my",0);for(const k of["T","p","rh"])set(k+"0",P[k]);
  $("adjm").textContent=`Innskytingen er satt til ${z} m. Prøveskyt og legg inn målt avvik.`};
 const wxText=()=>{const w=P.wx;if(!w)return"Eksempelverdier, ikke hentet eller satt";
  const d=new Date(w.t),age=(Date.now()-w.t)/36e5,when=d.toLocaleString("no",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
  return(age>3?"⚠ Gammelt vær. ":"")+(w.src=="MET"?`Fra MET ${when}${w.s!==undefined?`, skyteretning ${w.az}°`:""}${w.hand?", endret for hånd":""}`:`Satt for hånd ${when}`)};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("out").hidden)
-$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
  if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
  s("Henter posisjon …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
-  const c=g.coords,alt=$("alt").value!==""?Number($("alt").value):c.altitude;
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
   if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
   s("Henter vær …");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
@@ -171,18 +172,18 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
   const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
   const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
-  for(const k in v){const el=$("i_"+k);el.value=v[k];el.oninput()}
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${v.T} °C, ${v.p} hPa, ${v.rh} %, vind ${d.wind_speed} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${v.wd} sett i skyteretningen. ${Math.round(alt)} moh.`);
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
  }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
  x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
-$("az").oninput=()=>{const w=P.wx,az=Number($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
- const el=$("i_wd");el.value=Math.round(((w.d-az)%360+360)%360/3)/10||12;w.az=az;el.oninput();
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
 run()});
-const n=(x,d=1)=>{const r=+x.toFixed(d)||0;return(r>0?"+":"")+r.toFixed(d)};
-function show(){const x=Number($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1000;$("dn").classList.toggle("bad",!ok);
+const n=(x,d=1)=>{const r=+x.toFixed(d)||0;return(r>0?"+":"")+fmt(r.toFixed(d))};
+function show(){const x=num($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1000;$("dn").classList.toggle("bad",!ok);
  if(!R||$("out").hidden)return;
  $("dot").style.display=ok?"":"none";
  if(!ok){$("cv").textContent=$("ch").textContent="–";$("pv").textContent=$("ph").textContent="";$("sc").textContent="";$("info").textContent="Skriv en avstand i hele meter, fra 1 til 1000.";return}
@@ -194,31 +195,31 @@ function show(){const x=Number($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1
  $("pv").textContent="klikk. Treff "+n(a.v)+" cm";$("ph").textContent="klikk. Treff "+n(a.h)+" cm";
  $("info").textContent=`${Math.round(a.vel)} m/s, ${Math.round(a.E)} J`;
  $("en").textContent=`Munningsenergi: ${Math.round(.0005*P.m*P.v0**2)} J`;
- $("sg").textContent=`Gyrostabilitet ved munningen: Sg ${R.sg.toFixed(2)} (${R.sg<1?"ustabil":R.sg<1.4?"marginal":"stabil"}).`}
+ $("sg").textContent=`Gyrostabilitet ved munningen: Sg ${fmt(R.sg.toFixed(2))} (${R.sg<1?"ustabil":R.sg<1.4?"marginal":"stabil"}).`}
 function run(){unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of["bc1","bc7"])$("i_"+k).parentElement.hidden=k==off;
  const bad=F.filter(f=>{if(f[0]==off)return false;const v=P[f[0]],ok=Array.isArray(f[3])?f[3].includes(v):Number.isFinite(v)&&v>=f[3]&&v<=f[4]&&(!f[5]||Number.isInteger(v));$("i_"+f[0]).classList.toggle("bad",!ok);return!ok});
  $("err").hidden=!bad.length;$("out").hidden=!!bad.length;
  if(bad.length){$("err").textContent="Sjekk: "+bad.map(f=>f[1]+(f[3].length?"":` (${f[3]} til ${f[4]}${f[5]?", heltall":""})`)).join("; ");return}
  R=calc(P);show();
- $("ws1").textContent=`${P.T} °C, ${P.p} hPa, ${P.rh} %, vind ${P.W} m/s fra kl. ${P.wd}. ${wxText()}`;
+ $("ws1").textContent=`${fmt(P.T)} °C, ${fmt(P.p)} hPa, ${fmt(P.rh)} %, vind ${fmt(P.W)} m/s fra kl. ${fmt(P.wd)}. ${wxText()}`;
  const dirs=(v,a,b)=>{const k=Math.round(v);return k?`${Math.abs(k)} klikk ${k>0?a:b}`:""},adj=[dirs(R.toM,"opp","ned"),dirs(R.side,"til høyre","til venstre")].filter(Boolean).join(" og ");
  const good=R.far&&R.near>=0;
  $("mp").innerHTML=good?`<span class="big">${R.far} m</span><br>Korteste hold ${R.near} m. Forslag: innskutt på ${R.z2??"–"} m (${n(R.h100)} cm på 100 m). Fra dagens innskyting: ${adj||"ingen justering"}.`:"Kan ikke beregnes innen 1000 m.";
  $("adj").hidden=!(good&&R.z2>=25&&R.z2<=1000&&(adj||P.z!==R.z2));
  let h="<tr><th>m</th><th>m/s</th><th>J</th><th>Høyde</th><th>Side</th><th>Klikk ↑</th><th>Klikk →</th></tr>";
- const [a0,a1,st]=["ta","tz","ts"].map(k=>Number($(k).value)),ok=[a0,a1,st].every(Number.isInteger)&&a0>=1&&a1<=1000&&a0<=a1&&st>=5;
+ const [a0,a1,st]=["ta","tz","ts"].map(k=>num($(k).value)),ok=[a0,a1,st].every(Number.isInteger)&&a0>=1&&a1<=1000&&a0<=a1&&st>=5;
  const ds=[];if(ok){for(let x=a0;x<=a1;x+=st)ds.push(x);if(ds[ds.length-1]!==a1)ds.push(a1)}
  $("dm").textContent=ok?"":"Bruk hele meter: første avstand minst 1, lengste høyst 1000 og ikke under første, trinn minst 5.";
  for(const x of ds){const a=R.at(x);h+=`<tr><td>${x}</td><td>${Math.round(a.vel)}</td><td>${Math.round(a.E)}</td><td>${n(a.v)}</td><td>${n(a.h)}</td><td>${n(a.cu,0)}</td><td>${n(a.cr,0)}</td></tr>`}
  $("tb").innerHTML=h}
 let tv={ta:50,tz:600,ts:50};try{Object.assign(tv,JSON.parse(localStorage.getItem("kbt")||"{}"))}catch(e){}
 for(const k in tv){$(k).value=tv[k];$(k).oninput=()=>{tv[k]=$(k).value;try{localStorage.setItem("kbt",JSON.stringify(tv))}catch(e){}if(!$("out").hidden)
-$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
  if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
  s("Henter posisjon …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
-  const c=g.coords,alt=$("alt").value!==""?Number($("alt").value):c.altitude;
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
   if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
   s("Henter vær …");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
@@ -228,14 +229,14 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
   const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
   const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
-  for(const k in v){const el=$("i_"+k);el.value=v[k];el.oninput()}
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${v.T} °C, ${v.p} hPa, ${v.rh} %, vind ${d.wind_speed} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${v.wd} sett i skyteretningen. ${Math.round(alt)} moh.`);
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
  }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
  x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
-$("az").oninput=()=>{const w=P.wx,az=Number($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
- const el=$("i_wd");el.value=Math.round(((w.d-az)%360+360)%360/3)/10||12;w.az=az;el.oninput();
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
 run()}}
 const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_r","n_s","n_l"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
@@ -249,7 +250,7 @@ const cur=k=>S[k].find(o=>o.id===S["a"+k])||S[k][0],key=()=>cur("r").id+"|"+cur(
 const store=()=>{try{localStorage.setItem("kbS",JSON.stringify(S))}catch(e){}};
 sync=()=>{Object.assign(cur("r").v,pick(RK));Object.assign(cur("p").v,pick(PK));if(S.z[key()])S.z[key()]=pick(ZK);store()};
 zreg=()=>{if(!S.z[key()])S.z[key()]={}};
-const put=(k,v)=>{P[k]=v;$("i_"+k).value=v};
+const put=(k,v)=>{P[k]=v;$("i_"+k).value=fmt(v)};
 function unz(){const none=!S.z[key()];$("nz").hidden=!none;$("reg").hidden=!none;
  if(none){put("T0",P.T);put("p0",P.p);put("rh0",P.rh)}}
 const names=()=>{for(const k of["r","p"]){const e=$("sel_"+k);e.textContent="";for(const o of S[k])e.add(new Option(o.name||WORD[k],o.id));e.value=cur(k).id;$("del_"+k).disabled=S[k].length<2}
@@ -269,12 +270,12 @@ for(const k of["r","p"]){
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Trykk igjen for å slette";return}
   const id=cur(k).id;S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];S["a"+k]=S[k][0].id;load()}}
 $("reg").onclick=()=>{zreg();save();
-$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
  if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
  s("Henter posisjon …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
-  const c=g.coords,alt=$("alt").value!==""?Number($("alt").value):c.altitude;
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
   if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
   s("Henter vær …");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
@@ -284,14 +285,14 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
   const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
   const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
-  for(const k in v){const el=$("i_"+k);el.value=v[k];el.oninput()}
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${v.T} °C, ${v.p} hPa, ${v.rh} %, vind ${d.wind_speed} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${v.wd} sett i skyteretningen. ${Math.round(alt)} moh.`);
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
  }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
  x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
-$("az").oninput=()=>{const w=P.wx,az=Number($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
- const el=$("i_wd");el.value=Math.round(((w.d-az)%360+360)%360/3)/10||12;w.az=az;el.oninput();
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
 run()};
 load();
@@ -314,14 +315,14 @@ $("rs").onclick=()=>{let b;try{b=parse($("bkt").value)}catch(e){calm();return ms
  try{localStorage.setItem("kbt",JSON.stringify(tv))}catch(e){}
  load();msg(`Gjenopprettet: ${count(b)}.`)};
 $("d").oninput=()=>{$("dn").value=$("d").value;show()};
-$("dn").oninput=()=>{const x=Number($("dn").value);if(x>=1)$("d").value=x;show()};$("dn").onfocus=()=>$("dn").select();
+$("dn").oninput=()=>{const x=num($("dn").value);if(x>=1)$("d").value=x;show()};$("dn").onfocus=()=>$("dn").select();
 
-$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
  if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
  s("Henter posisjon …");
  navigator.geolocation.getCurrentPosition(async g=>{try{
-  const c=g.coords,alt=$("alt").value!==""?Number($("alt").value):c.altitude;
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
   if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
   s("Henter vær …");
   const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
@@ -331,14 +332,14 @@ $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=Number($("az").value);
   const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
   const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
   if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
-  for(const k in v){const el=$("i_"+k);el.value=v[k];el.oninput()}
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
   P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
-  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${v.T} °C, ${v.p} hPa, ${v.rh} %, vind ${d.wind_speed} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${v.wd} sett i skyteretningen. ${Math.round(alt)} moh.`);
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
  }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
  x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
-$("az").oninput=()=>{const w=P.wx,az=Number($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
  if($("az").value===""||!(az>=0&&az<=360))return;
- const el=$("i_wd");el.value=Math.round(((w.d-az)%360+360)%360/3)/10||12;w.az=az;el.oninput();
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
 run()}
 </script>
