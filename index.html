@@ -45,6 +45,7 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <p class="dim" id="ws" role="status">Posisjonen sendes til api.met.no når du trykker.</p>
 <small>Værdata fra <a href="https://api.met.no/">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Trykk og vindretning er regnet om av appen.</small></details>
 </section>
+<p id="cw" class="dim" role="status" hidden></p>
 <p id="nz" role="status" hidden>⚠ Ingen innskyting er registrert for denne kombinasjonen. Resultatene forutsetter innskutt på 100 m uten avvik, i været nå. Legg inn innskytingen under <b>Patron</b>.</p>
 <div id="out" style="display:grid;gap:14px">
 <section>
@@ -59,6 +60,8 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <details><summary>Rifle<br><small id="nsr"></small></summary>
 <label for="pn_r">Navn<input type="text" id="pn_r" class="prof" autocomplete="off"></label>
 <div class="btns"><button type="button" id="new_r">Ny rifle (kopi)</button><button type="button" id="del_r">Slett rifle</button></div>
+<label for="cal_r">Kaliber<select id="cal_r" class="prof"></select></label>
+<label for="co_r" id="cow_r" hidden>Skriv kaliberet<input type="text" id="co_r" class="prof" autocomplete="off"></label>
 <h3>Detaljer</h3><label class="note" for="n_r">Beskrivelse og kaliber<textarea id="n_r" rows="1" placeholder="Merke, modell, kaliber"></textarea></label>
 <h3>Løp</h3><div id="f_b"></div><label for="n_l">Løpslengde (mm, kun til info)<input type="text" inputmode="decimal" id="n_l"></label>
 <h3>Kikkertsikte</h3><label class="note" for="n_s">Beskrivelse<textarea id="n_s" rows="1" placeholder="Merke, modell, forstørrelse, retikkel"></textarea></label><div id="f_k"></div>
@@ -67,6 +70,9 @@ select.prof,input.prof{width:65%;min-width:0;font-size:16px;padding:6px;backgrou
 <details><summary>Patron<br><small id="nsp"></small></summary>
 <label for="pn_p">Navn<input type="text" id="pn_p" class="prof" autocomplete="off"></label>
 <div class="btns"><button type="button" id="new_p">Ny patron (kopi)</button><button type="button" id="del_p">Slett patron</button></div>
+<label for="cal_p">Kaliber<select id="cal_p" class="prof"></select></label>
+<label for="co_p" id="cow_p" hidden>Skriv kaliberet<input type="text" id="co_p" class="prof" autocomplete="off"></label>
+<p class="dim" id="hid" hidden></p><button type="button" id="all" hidden></button>
 <label class="note" for="n_p">Beskrivelse<textarea id="n_p" rows="1" placeholder="Fabrikat, kule, ladning, lotnummer"></textarea></label>
 <fieldset class="var" aria-label="Innskyting"><h3>Innskyting</h3><div id="f_z"></div>
 <button type="button" id="reg">Registrer innskytingen for denne kombinasjonen</button>
@@ -199,7 +205,8 @@ function show(){const x=num($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1000
 function run(){unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of["bc1","bc7"])$("i_"+k).parentElement.hidden=k==off;
  const bad=F.filter(f=>{if(f[0]==off)return false;const v=P[f[0]],ok=Array.isArray(f[3])?f[3].includes(v):Number.isFinite(v)&&v>=f[3]&&v<=f[4]&&(!f[5]||Number.isInteger(v));$("i_"+f[0]).classList.toggle("bad",!ok);return!ok});
  $("err").hidden=!bad.length;$("out").hidden=!!bad.length;
- if(bad.length){$("err").textContent="Sjekk: "+bad.map(f=>f[1]+(f[3].length?"":` (${f[3]} til ${f[4]}${f[5]?", heltall":""})`)).join("; ");return}
+ if(bad.length){calib();$("err").textContent="Sjekk: "+bad.map(f=>f[1]+(f[3].length?"":` (${f[3]} til ${f[4]}${f[5]?", heltall":""})`)).join("; ");return}
+ if(calib())return;
  R=calc(P);show();
  $("ws1").textContent=`${fmt(P.T)} °C, ${fmt(P.p)} hPa, ${fmt(P.rh)} %, vind ${fmt(P.W)} m/s fra kl. ${fmt(P.wd)}. ${wxText()}`;
  const dirs=(v,a,b)=>{const k=Math.round(v);return k?`${Math.abs(k)} klikk ${k>0?a:b}`:""},adj=[dirs(R.toM,"opp","ned"),dirs(R.side,"til høyre","til venstre")].filter(Boolean).join(" og ");
@@ -253,22 +260,70 @@ zreg=()=>{if(!S.z[key()])S.z[key()]={}};
 const put=(k,v)=>{P[k]=v;$("i_"+k).value=fmt(v)};
 function unz(){const none=!S.z[key()];$("nz").hidden=!none;$("reg").hidden=!none;
  if(none){put("T0",P.T);put("p0",P.p);put("rh0",P.rh)}}
-const names=()=>{for(const k of["r","p"]){const e=$("sel_"+k);e.textContent="";for(const o of S[k])e.add(new Option(o.name||WORD[k],o.id));e.value=cur(k).id;$("del_"+k).disabled=S[k].length<2}
- $("nsr").textContent=cur("r").name;$("nsp").textContent=cur("p").name};
+const CALS=[".22 LR",".222 Rem",".223 Rem","5,6x52R",".22-250 Rem",".243 Win",".25-06 Rem","6,5x47 Lapua","6,5 Creedmoor","6,5x55","6,5x65 RWS",".270 Win",".270 WSM","7x57","7x64","7x65R","7 mm-08 Rem","7 mm PRC","7 mm Rem Mag",".308 Win",".30-06 Sprg",".30 R Blaser",".300 WSM",".300 Win Mag",".300 PRC","8x57 JS","8x57 JRS",".338 Win Mag",".338 Lapua Mag","9,3x57","9,3x62","9,3x74R",".375 H&H Mag"];
+let all=false;const other={r:false,p:false};
+const nk=c=>c.toLowerCase().replace(/\s/g,"").replace(/\./g,",").replace(/×/g,"x");
+const fits=o=>{const rc=cur("r").cal;return!rc||!o.cal||o.cal===rc};
+const names=()=>{const rc=cur("r").cal,own=[...new Set([...S.r,...S.p].map(o=>o.cal).filter(c=>c&&!CALS.includes(c)))];
+ for(const k of["r","p"]){const e=$("sel_"+k);e.textContent="";
+  for(const o of S[k]){if(k=="p"&&!all&&!fits(o)&&o.id!==cur("p").id)continue;
+   const tag=k!="p"||!rc?"":!o.cal?" (kaliber mangler)":o.cal!==rc?` (${o.cal})`:"";e.add(new Option((o.name||WORD[k])+tag,o.id))}
+  e.value=cur(k).id;$("del_"+k).disabled=S[k].length<2;
+  const c=$("cal_"+k);c.textContent="";c.add(new Option("Velg kaliber",""));for(const x of[...CALS,...own])c.add(new Option(x,x));c.add(new Option("Annet …","__"));
+  c.value=other[k]?"__":cur(k).cal||"";$("cow_"+k).hidden=!other[k]}
+ const n=S.p.filter(o=>!fits(o)).length;$("hid").hidden=$("all").hidden=!n;
+ $("hid").textContent=all?"Alle patroner vises.":`Skjult i listen: ${n} ${n>1?"patroner":"patron"} i annet kaliber.`;$("all").textContent=all?"Vis bare rett kaliber":"Vis alle patroner";
+ $("nsr").textContent=cur("r").name+(rc?", "+rc:"");$("nsp").textContent=cur("p").name+(cur("p").cal?", "+cur("p").cal:"")};
+function match(){if(fits(cur("p")))return;const rc=cur("r").cal,m=S.p.find(o=>o.cal===rc)||S.p.find(o=>!o.cal);if(m)S.ap=m.id}
+function calib(){const r=cur("r").cal,p=cur("p").cal,bad=!!(r&&p&&r!==p);
+ $("cw").hidden=!!(r&&p);$("cw").textContent=`⚠ Kaliber er ikke valgt for ${!r&&!p?"rifle og patron":!r?"rifla":"patronen"}, så de sjekkes ikke mot hverandre.`;
+ if(bad){$("out").hidden=true;$("nz").hidden=true;$("reg").hidden=true;$("err").hidden=false;
+  $("err").textContent=`⚠ Feil kaliber: rifla er ${r}, patronen er ${p}. Velg en annen patron, eller lag en ny under Patron.`}
+ return bad}
 const disarm=()=>{for(const k of["r","p"]){const b=$("del_"+k);b.dataset.armed="";b.textContent="Slett "+WORD[k].toLowerCase()}};
-function load(){S.ar=cur("r").id;S.ap=cur("p").id;adjOff();disarm();
+function load(keep){S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
  const z=S.z[key()]||{z:100,mx:0,my:0};
  for(const [o,ks] of[[cur("r").v,RK],[cur("p").v,PK],[z,ZK]])for(const k of ks)if(k in o)put(k,o[k]===null?"":o[k]);
  for(const k of["r","p"]){for(const i of NT[k])$(i).value=cur(k).t[i]||"";$("pn_"+k).value=cur(k).name}
  names();run();save()}
 for(const k of["r","p"]){
- $("sel_"+k).onchange=()=>{S["a"+k]=$("sel_"+k).value;load()};
+ $("sel_"+k).onchange=()=>{S["a"+k]=$("sel_"+k).value;load(k=="p")};
  $("pn_"+k).oninput=()=>{cur(k).name=$("pn_"+k).value;store();names()};
  for(const i of NT[k])$(i).oninput=()=>{cur(k).t[i]=$(i).value;store()};
- $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t}};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
+ $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t},cal:(k=="p"&&cur("r").cal)||c.cal||""};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
  $("del_"+k).onclick=()=>{const b=$("del_"+k);if(S[k].length<2)return;
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Trykk igjen for å slette";return}
   const id=cur(k).id;S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];S["a"+k]=S[k][0].id;load()}}
+for(const k of["r","p"]){
+ const set=v=>{cur(k).cal=v;store();if(k=="r"){load()}else{names();
+$("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
+ if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
+ if(!navigator.geolocation)return s("Denne nettleseren gir ikke posisjon.");
+ s("Henter posisjon …");
+ navigator.geolocation.getCurrentPosition(async g=>{try{
+  const c=g.coords,alt=$("alt").value!==""?num($("alt").value):c.altitude;
+  if(alt===null||!Number.isFinite(alt))return s("Fant ikke høyden. Fyll inn høyde over havet og trykk igjen.");
+  s("Henter vær …");
+  const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.latitude.toFixed(3)}&lon=${c.longitude.toFixed(3)}&altitude=${Math.round(alt)}`);
+  if(!r.ok)throw Error("svar "+r.status);
+  const ts=(await r.json()).properties.timeseries,now=Date.now(),e=ts.filter(t=>Date.parse(t.time)<=now).pop()||ts[0],d=e.data.instant.details;
+  const T=d.air_temperature,p=d.air_pressure_at_sea_level*Math.exp(-9.80665*alt/(287.05*(T+273.15+.00325*alt)));
+  const wd=Math.round(((d.wind_from_direction-az)%360+360)%360/3)/10||12;
+  const v={T,p:Math.round(p),rh:Math.round(d.relative_humidity),W:Math.round(d.wind_speed*10)/10,wd};
+  if(!Object.values(v).every(Number.isFinite))throw Error("mangler verdier");
+  for(const k in v){const el=$("i_"+k);el.value=fmt(v[k]);el.oninput()}
+  P.wx={src:"MET",t:Date.now(),s:d.wind_speed,d:d.wind_from_direction,az};save();run();
+  s(`${new Date(e.time).toLocaleTimeString("no",{hour:"2-digit",minute:"2-digit"})}: ${fmt(v.T)} °C, ${v.p} hPa, ${v.rh} %, vind ${fmt(d.wind_speed)} m/s fra ${Math.round(d.wind_from_direction)}°, kl. ${fmt(v.wd)} sett i skyteretningen. ${Math.round(alt)} moh.`);
+ }catch(x){s("Kunne ikke hente vær ("+x.message+"). Verdiene er uendret.")}},
+ x=>s("Fikk ikke posisjon ("+x.message+"). Verdiene er uendret."),{enableHighAccuracy:true,timeout:20000})};
+$("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s===undefined)return;
+ if($("az").value===""||!(az>=0&&az<=360))return;
+ const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
+ $("ws").textContent=`Vindretning regnet om for ${az}°: kl. ${el.value}.`};
+run()}};
+ $("cal_"+k).onchange=()=>{const v=$("cal_"+k).value;other[k]=v=="__";if(other[k]){$("cow_"+k).hidden=false;$("co_"+k).value="";$("co_"+k).focus()}else set(v)};
+ $("co_"+k).onchange=()=>{const t=$("co_"+k).value.trim();if(!t)return;other[k]=false;set(CALS.find(c=>nk(c)===nk(t))||t)}}
+$("all").onclick=()=>{all=!all;names()};
 $("reg").onclick=()=>{zreg();save();
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Oppgi skyteretning fra 0 til 360 grader.");
