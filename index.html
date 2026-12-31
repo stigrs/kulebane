@@ -44,10 +44,12 @@ main[data-view]>*{display:none!important}main[data-view]>#bar{display:flex!impor
 .met{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.met .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.met .pair label{margin:0}
 .met button{display:block;width:100%;margin:10px 0 0;min-height:46px;background:var(--acc);border:0;border-radius:8px;color:var(--card);font-weight:600}.met p:empty{display:none}.met small{display:block;margin-top:8px;text-align:center}
 .rng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.rng label{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;font-size:13px;color:var(--dim);text-align:center}.rng input.num{width:100%;box-sizing:border-box;text-align:center;font-size:18px;color:var(--fg)}
-#tb{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}#tb th,#tb td{border:0;padding:8px 3px;text-align:right}
-#tb thead th{font-size:11px;font-weight:600;color:var(--dim);padding:3px}#tb thead tr:first-child th[colspan]{text-align:center;color:var(--acc);border-bottom:1px solid var(--line)}#tb thead th[rowspan]{vertical-align:bottom}#tb thead th.h{color:var(--acc);text-align:right;border-bottom:1px solid var(--line)}#tb thead{border-bottom:2px solid var(--line)}
-#tb tbody tr:nth-child(even){background:var(--bg)}#tb tbody th{font-weight:700;font-size:15px;padding-left:6px;text-align:left}#tb thead th:first-child{text-align:left;padding-left:6px}
-#tb td{font-weight:600;font-size:14px}#tb .g{border-left:1px solid var(--line)}#tb td:last-child,#tb th:last-child{padding-right:6px}
+@media (max-width:380px){#tb td,#tb tbody th{font-size:16px!important}#tb thead th{font-size:11px!important}}
+.tw{margin:0 -13px}#tb{border-collapse:collapse;width:100%;font-family:-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}#tb th,#tb td{border:0;padding:9px 2px;text-align:right}
+#tb thead th{font-size:12px;font-weight:600;color:var(--dim);padding:3px}#tb thead tr:first-child th[colspan]{text-align:center;color:var(--acc);border-bottom:1px solid var(--line)}#tb thead th[rowspan]{vertical-align:bottom}#tb thead th.h{color:var(--acc);text-align:right;border-bottom:1px solid var(--line)}#tb thead{border-bottom:2px solid var(--line)}
+#tb tbody tr:nth-child(even){background:var(--bg)}#tb tbody th{font-weight:700;font-size:17px;padding-left:6px;text-align:left}#tb thead th:first-child{text-align:left;padding-left:6px}
+#tb td{font-weight:500;font-size:17px}#tb .g{border-left:1px solid var(--line)}#tb td:last-child,#tb th:last-child{padding-right:6px}
+#hid{display:none}main.only #hid:not([hidden]){display:block}main.only #ed_p>:not(summary):not(#hid){display:none!important}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style></head><body><main>
 <h1>Kulebane</h1>
@@ -236,7 +238,7 @@ function show(){const x=num($("dn").value),ok=Number.isInteger(x)&&x>=1&&x<=1000
  $("dot").setAttribute("cx",a.h*f);$("dot").setAttribute("cy",-a.v*f);$("dot").setAttribute("fill",out?"none":"var(--acc)");$("dot").setAttribute("stroke",out?"var(--acc)":"#fff");$("dot").setAttribute("stroke-width",out?2:1);
  $("sc").textContent=out?`⚠ Utenfor skiva: ${Math.round(d)} cm`:"DFS-skive 100 m";
  $("cv").textContent=(a.cu>=0?"↑ ":"↓ ")+Math.abs(Math.round(a.cu));$("ch").textContent=(a.cr>=0?"→ ":"← ")+Math.abs(Math.round(a.cr));
- $("pv").textContent="klikk · "+n(a.v)+" cm";$("ph").textContent="klikk · "+n(a.h)+" cm";
+ $("pv").textContent="klikk · "+n(a.v,0)+" cm";$("ph").textContent="klikk · "+n(a.h,0)+" cm";
  $("info").textContent=`${Math.round(a.vel)} m/s, ${Math.round(a.E)} J`;
  $("en").textContent=`Munningsenergi ${Math.round(.0005*P.m*P.v0**2)} J`;
  $("sg").textContent=`Sg ${fmt(R.sg.toFixed(2))} (${R.sg<1?"ustabil":R.sg<1.4?"marginal":"stabil"}).`}
@@ -249,14 +251,14 @@ function run(){slide();unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of[
  $("ws1").textContent=`${fmt(P.T)} °C, ${fmt(P.p)} hPa, ${fmt(P.rh)} %, ${fmt(P.W)} m/s kl. ${fmt(P.wd)} · ${wxText()}`;
  const dirs=(v,a,b)=>{const k=Math.round(v);return k?`${Math.abs(k)} klikk ${k>0?a:b}`:""},adj=[dirs(R.toM,"opp","ned"),dirs(R.side,"til høyre","til venstre")].filter(Boolean).join(" og ");
  const good=R.far&&R.near>=0;
- $("mp").innerHTML=good?`<span class="big">${R.far} m</span><br>${R.near>0?`Fra ${R.near} m. `:""}Innskyting ${R.z2??"–"} m (${n(R.h100)} cm på 100 m)${adj?`: ${adj}`:""}.`:"Kan ikke beregnes.";
+ $("mp").innerHTML=good?`<span class="big">${R.far} m</span><br>${R.near>0?`Fra ${R.near} m. `:""}Innskyting ${R.z2??"–"} m (${n(R.h100,0)} cm på 100 m)${adj?`: ${adj}`:""}.`:"Kan ikke beregnes.";
  $("adj").hidden=!(good&&R.z2>=25&&R.z2<=1000&&(adj||P.z!==R.z2));
  let h='<thead><tr><th rowspan="2">m</th><th colspan="2" class="g">Klikk</th><th colspan="2" class="g">Treff (cm)</th><th class="g h">Hastighet</th><th class="h">Energi</th></tr><tr><th class="g">høyde</th><th>side</th><th class="g">høyde</th><th>side</th><th class="g">m/s</th><th>J</th></tr></thead><tbody>';
  const clk=(v,a,b)=>{const k=Math.round(v);return k?`${k>0?a:b} ${Math.abs(k)}`:"0"};
  const [a0,a1,st]=["ta","tz","ts"].map(k=>num($(k).value)),ok=[a0,a1,st].every(Number.isInteger)&&a0>=1&&a1<=1000&&a0<=a1&&st>=5;
  const ds=[];if(ok){for(let x=a0;x<=a1;x+=st)ds.push(x);if(ds[ds.length-1]!==a1)ds.push(a1)}
  $("dm").textContent=ok?"":"1–1000 m, trinn minst 5.";
- for(const x of ds){const a=R.at(x);h+=`<tr><th scope="row">${x}</th><td class="g k">${clk(a.cu,"↑","↓")}</td><td class="k">${clk(a.cr,"→","←")}</td><td class="g">${n(a.v)}</td><td>${n(a.h)}</td><td class="g">${Math.round(a.vel)}</td><td class="d">${Math.round(a.E)}</td></tr>`}
+ for(const x of ds){const a=R.at(x);h+=`<tr><th scope="row">${x}</th><td class="g k">${clk(a.cu,"↑","↓")}</td><td class="k">${clk(a.cr,"→","←")}</td><td class="g">${n(a.v,0)}</td><td>${n(a.h,0)}</td><td class="g">${Math.round(a.vel)}</td><td class="d">${Math.round(a.E)}</td></tr>`}
  $("tb").innerHTML=h+"</tbody>"}
 let tv={ta:50,tz:600,ts:50};try{Object.assign(tv,JSON.parse(localStorage.getItem("kbt")||"{}"))}catch(e){}
 for(const k in tv){$(k).value=tv[k];$(k).oninput=()=>{tv[k]=$(k).value;try{localStorage.setItem("kbt",JSON.stringify(tv))}catch(e){}if(!$("out").hidden)
@@ -352,8 +354,8 @@ function calib(){const r=cur("r").cal,p=cur("p").cal,bad=!!r&&r!==p,cp=cur("p").
  return bad}
 let menu="",sure=false;
 let backY=0;const main=document.querySelector("main");
-const edit=k=>{$("l_"+k).open=false;if(!main.dataset.view)backY=scrollY;main.dataset.view=k;$("ed_"+k).open=true;$("vt").textContent=k=="r"?"Rifle":"Patron";scrollTo(0,0)};
-$("back").onclick=()=>{delete main.dataset.view;menu="";lists();scrollTo(0,backY)};
+const edit=(k,o)=>{const only=k=="p"&&(o===true||noPat());main.classList.toggle("only",only);$("l_"+k).open=false;if(!main.dataset.view)backY=scrollY;main.dataset.view=k;$("ed_"+k).open=true;$("vt").textContent=only?"Skjulte patroner":k=="r"?"Rifle":"Patron";scrollTo(0,0)};
+$("back").onclick=()=>{delete main.dataset.view;main.classList.remove("only");menu="";lists();scrollTo(0,backY)};
 for(const k of["r","p"])$("v_"+k).onclick=()=>edit(k);$("nzb").onclick=()=>edit("p");
 const choose=(k,id)=>{$("sel_"+k).value=id;$("sel_"+k).onchange()};
 function remove(k,id){S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];
@@ -372,8 +374,8 @@ function lists(){for(const k of["r","p"]){const ul=$("ul_"+k),none=k=="p"&&noPat
    m.append(btn("Rediger","",()=>{menu="";choose(k,o.id);edit(k)}),btn("Kopier","",()=>{menu="";choose(k,o.id);edit(k);$("new_"+k).onclick()}),del);li.append(m)}
   ul.append(li)}
  const h=k=="p"?S.p.filter(o=>!fits(o)).length:0;
- if(h){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="name";b.textContent=`Skjult: ${h} med annet/uten kaliber`;b.onclick=()=>{edit("p");$("hid").scrollIntoView({block:"center"})};li.append(b);ul.append(li)}}}
-for(const k of["r","p"])$("add_"+k).onclick=()=>{edit(k);$("new_"+k).onclick()};
+ if(h){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="name";b.textContent=`Skjult: ${h} med annet/uten kaliber`;b.onclick=()=>edit("p",true);li.append(b);ul.append(li)}}}
+for(const k of["r","p"])$("add_"+k).onclick=()=>{edit(k);main.classList.remove("only");$("vt").textContent=k=="r"?"Rifle":"Patron";$("new_"+k).onclick()};
 const disarm=()=>{for(const k of["r","p"]){const b=$("del_"+k);b.dataset.armed="";b.textContent="Slett "+WORD[k].toLowerCase()}};
 function load(keep){S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
  const z=S.z[key()]||{z:100,mx:0,my:0};
