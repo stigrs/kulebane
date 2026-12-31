@@ -107,11 +107,10 @@ h1{display:flex;align-items:center;gap:8px;height:32px}h1 svg{flex:none;width:30
 <section id="pbr"><h2>Point blank range</h2><div id="f_t"></div><p id="mp" style="margin:0 0 10px"></p><svg id="plot" viewBox="0 0 340 250" role="img" aria-label="Kulebane med foreslått innskyting"></svg><button type="button" id="adj">Lagre som ny innskyting</button><small id="adjm" role="status"></small></section>
 <details id="ed_r"><summary>Rediger rifle<br><small id="nsr"></small></summary>
 <h3>Detaljer</h3>
-<label for="pn_r">Navn<input type="text" id="pn_r" class="prof" autocomplete="off"></label>
+<label for="pn_r">Navn<input type="text" id="pn_r" class="prof" autocomplete="off" placeholder="Merke, modell"></label>
 <div class="btns" hidden><button type="button" id="new_r">Ny rifle (kopi)</button><button type="button" id="del_r">Slett rifle</button></div>
 <label for="cal_r">Kaliber<select id="cal_r" class="prof"></select></label>
 <label for="co_r" id="cow_r" hidden>Skriv kaliberet<input type="text" id="co_r" class="prof" autocomplete="off"></label>
-<label class="note" for="n_r">Beskrivelse<textarea id="n_r" rows="1" placeholder="Merke, modell"></textarea></label>
 <h3>Løp</h3><div id="f_b"></div><label for="n_l">Løpslengde (mm)<input type="text" inputmode="decimal" id="n_l"></label>
 <h3>Lyddemper</h3><label class="note" for="n_d">Beskrivelse<textarea id="n_d" rows="1" placeholder="Merke, modell"></textarea></label>
 <h3>Kikkertsikte</h3><label class="note" for="n_s">Beskrivelse<textarea id="n_s" rows="1" placeholder="Merke, modell"></textarea></label><div id="f_k"></div>
@@ -364,12 +363,12 @@ $("az").oninput=()=>{const w=P.wx,az=num($("az").value);if(!w||w.src!="MET"||w.s
  const el=$("i_wd");el.value=fmt(Math.round(((w.d-az)%360+360)%360/3)/10||12);w.az=az;el.oninput();
  $("ws").textContent=`Vind fra kl. ${el.value}.`};
 run()}}
-const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_r","n_s","n_l","n_d"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
+const first=i=>$(i).value.split("\n")[0].trim(),NT={r:["n_s","n_l","n_d"],p:["n_p"]},WORD={r:"Rifle",p:"Patron"},KEYS={r:RK,p:PK};
 const pick=ks=>Object.fromEntries(ks.map(k=>[k,P[k]])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let S=null;try{S=JSON.parse(lsg("kbS"))}catch(e){}
 if(!S||!S.r||!S.r.length||!S.p||!S.p.length){
- const old=lsg("kb")!==null,mk=k=>{const t=Object.fromEntries(NT[k].map(i=>[i,lsg("kb"+i)||""]));return{id:uid(),name:(t["n_"+k]||"").split("\n")[0].trim()||WORD[k]+" 1",v:pick(KEYS[k]),t}};
+ const old=lsg("kb")!==null,mk=k=>{const t=Object.fromEntries(NT[k].map(i=>[i,lsg("kb"+i)||""]));return{id:uid(),name:(lsg("kbn_"+k)||"").split("\n")[0].trim()||WORD[k]+" 1",v:pick(KEYS[k]),t}};
  S={r:[mk("r")],p:[mk("p")],z:{}};S.ar=S.r[0].id;S.ap=S.p[0].id;if(old)S.z[S.ar+"|"+S.ap]=pick(ZK)}
 const cur=k=>S[k].find(o=>o.id===S["a"+k])||S[k][0],key=()=>cur("r").id+"|"+cur("p").id;
 const store=()=>{try{localStorage.setItem("kbS",JSON.stringify(S))}catch(e){}};
@@ -463,7 +462,7 @@ function lists(){for(const k of["r","p"]){const ul=$("ul_"+k),none=k=="p"&&noPat
  if(h){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="name";b.textContent=`Skjult: ${h} med annet/uten kaliber`;b.onclick=()=>edit("p",true);li.append(b);ul.append(li)}}}
 for(const k of["r","p"])$("add_"+k).onclick=()=>{edit(k);main.classList.remove("only");$("vt").textContent=k=="r"?"Rifle":"Patron";$("new_"+k).onclick()};
 const disarm=()=>{for(const k of["r","p"]){const b=$("del_"+k);b.dataset.armed="";b.textContent="Slett "+WORD[k].toLowerCase()}};
-function load(keep){S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
+function load(keep){for(const o of S.r){const d=(o.t.n_r||"").split("\n")[0].trim();if(d&&/^Rifle \d+$/.test(o.name))o.name=d}S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
  const z=S.z[key()]||{z:100,mx:0,my:0};
  for(const [o,ks] of[[cur("r").v,RK],[cur("p").v,PK],[z,ZK]])for(const k of ks)if(k in o)put(k,o[k]===null?"":o[k]);
  for(const k of["r","p"]){for(const i of NT[k])$(i).value=cur(k).t[i]||"";$("pn_"+k).value=cur(k).name}
