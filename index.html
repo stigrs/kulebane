@@ -151,7 +151,7 @@ const T={"G7":[[0,0.1198],[0.05,0.1197],[0.1,0.1196],[0.15,0.1194],[0.2,0.1193],
 const F=[["model","Dragmodell","G7",["G7","G1"]],["bc7","BC (G7)",.29,.05,1.2],["bc1","BC (G1)",.57,.05,1.5],["v0","V0 (m/s)",820,200,1500],["m","Kulevekt (g)",9.1,1,50],
 ["sh","Siktehøyde (cm)",5,0,15],["z","Innskytingsavstand (m)",100,25,1000,1],["click","Klikk (cm per 100 m)",1,.05,10],["mx","Avvik høyre (cm)",0,-200,200],["my","Avvik høyt (cm)",0,-200,200],
 ["W","Vind (m/s)",0,0,30],["wd","Vind fra (kl.)",3,0,12],["T","Temp. (°C)",5,-40,50],["p","Trykk (hPa)",1000,500,1100],["rh","Fukt (%)",70,0,100],["T0","Temperatur (°C)",5,-40,50],["p0","Lufttrykk (hPa)",1000,500,1100],["rh0","Luftfuktighet (%)",70,0,100],["ang","Skuddvinkel (°)",0,-60,60],
-["tw","Stigning (tommer)",8,5,20],["dir","Dreieretning","Høyre",["Høyre","Venstre"]],["dia","Kulediameter (mm)",6.7,4,15],["len","Kulelengde (mm)",34.5,10,60],["vz","Treffområde (cm)",8,1,100]];
+["tw","Stigning (tommer)",8,5,20],["dir","Dreieretning","Høyre",["Høyre","Venstre"]],["dia","Kulediameter (mm)",6.7,4,15],["len","Kulelengde (mm)",34.5,10,60],["vz","Treffområde (cm)",8,1,100],["aj","Aerodynamisk hopp","Av",["Av","På"]]];
 function calc(p){
  const tab=T[p.model],bc=p.model=="G1"?p.bc1:p.bc7;
  const air=(t,pr,rh)=>{const es=rh/100*6.112*Math.exp(17.62*t/(243.5+t)),K=t+273.15,rho=(pr-es)*100/(287.05*K)+es*100/(461.5*K);return{v:p.v0,rho,c:Math.sqrt(1.4*287.05*K/(1-.378*es/pr)),k:Math.PI*rho/(8*bc*703.07)}};
@@ -165,11 +165,13 @@ function calc(p){
  const sgAt=({rho,v})=>30*p.m*15.4324/(tc*tc*l**3*L*(1+L*L))*Math.cbrt(v/.3048/2800)*(1.225/rho),sg=p.len>0?sgAt(now):null;
  const spin=(t,g=sg)=>g===null?0:(p.dir=="Venstre"?-1:1)*1.25*(g+1.2)*t**1.83*2.54;
  const eh=(p.mx-spin(z.t[p.z],sg===null?null:sgAt(day)))/p.z*10,ev=(p.my-(z.y[p.z]+p.z*tn)*100)/p.z*10;
+ // aerodynamisk hopp (Litz): MOA per mph sidevind; høyrevridd løp og vind fra høyre gir treff høyt. cm per 100 m
+ const jump=p.aj=="På"&&sg!==null?(p.dir=="Venstre"?1:-1)*cw/.44704*(.01*sg-.0024*L+.032)*2.9089:0;
  const R=p.vz/200;let tm=Infinity;for(let x=1;x<=1000;x++)tm=Math.min(tm,(R-flat.y[x])/x);
  const H=flat.y.map((y,x)=>y+x*tm),top=H.indexOf(Math.max(...H));
  let far=null;for(let x=top+1;x<=1000;x++)if(H[x]<-R){far=x-1;break}
  const near=H.findIndex(h=>h>=-R);let z1=H.findIndex(h=>h>=0),z2=null;for(let x=z1;x<=1000;x++)if(H[x]<0){z2=x-1;break}
- const at=x=>{const v=(inc.y[x]+x*tn)*100+ev*x/10,h=cw*(wf.t[x]-(x+hw*wf.t[x])/(now.v+hw))*100+eh*x/10+spin(inc.t[x]);return{v,h,vel:inc.v[x],E:.0005*p.m*inc.v[x]**2,cu:-v/(p.click*x/100),cr:-h/(p.click*x/100)}};
+ const at=x=>{const v=(inc.y[x]+x*tn)*100+ev*x/10+jump*x/100,h=cw*(wf.t[x]-(x+hw*wf.t[x])/(now.v+hw))*100+eh*x/10+spin(inc.t[x]);return{v,h,vel:inc.v[x],E:.0005*p.m*inc.v[x]**2,cu:-v/(p.click*x/100),cr:-h/(p.click*x/100)}};
  return{at,far,near,z2,H,h100:H[100]*100,side:-eh*10/p.click,toM:(H[100]*100-((flat.y[100]+100*tn)*100+ev*10))/p.click,sg}
 }
 if(typeof document=="undefined"){const p={};F.forEach(f=>p[f[0]]=f[2]);const r=calc(p);console.log(r.at(300),r.at(500),r.near,r.far,r.z2,r.h100,r.toM,r.sg)}else{
@@ -179,10 +181,10 @@ try{const q=JSON.parse(localStorage.getItem("kb")||"{}");if(Object.keys(q).lengt
 P.ver=3;
 let sync=()=>{},chkOff=()=>{},v0ok=()=>{};
 const save=()=>{sync();try{localStorage.setItem("kb",JSON.stringify(P))}catch(x){}},WX=["W","wd","T","p","rh"];
-const RK=["tw","dir","sh","click"],PK=["m","v0","model","bc7","bc1","dia","len"],ZK=["z","mx","my","T0","p0","rh0"];let zreg=()=>{};
-const G={f_s:"ang",f_t:"vz",f_b:"tw dir",f_k:"sh click",f_z:"z mx my",f_w:"T0 p0 rh0",f_m:"m model bc7 bc1",f_d:"dia len",f_v0:"v0",f_v:"W wd T p rh"};
+const RK=["tw","dir","sh","click"],PK=["m","v0","model","bc7","bc1","dia","len"],ZK=["z","mx","my","T0","p0","rh0"];let zreg=()=>{},zwx=()=>{};
+const G={f_s:"ang aj",f_t:"vz",f_b:"tw dir",f_k:"sh click",f_z:"z mx my",f_w:"T0 p0 rh0",f_m:"m model bc7 bc1",f_d:"dia len",f_v0:"v0",f_v:"W wd T p rh"};
 for(const g in G)$(g).innerHTML=G[g].split(" ").map(k=>F.find(f=>f[0]==k)).map(f=>`<label for="i_${f[0]}">${f[1]}${Array.isArray(f[3])?`<select id="i_${f[0]}">${f[3].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" class="num" autocomplete="off" inputmode="${f[3]<0?"text":"decimal"}" id="i_${f[0]}">`}</label>`).join("");
-F.forEach(f=>{const e=$("i_"+f[0]);if(PK.includes(f[0]))e.addEventListener("input",()=>{chkOff();if(f[0]=="v0")v0ok()});e.value=fmt(P[f[0]]);e.oninput=ev=>{adjOff();if(ZK.includes(f[0]))zreg();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent=""}P[f[0]]=Array.isArray(f[3])?e.value:num(e.value);save();run()}});
+F.forEach(f=>{const e=$("i_"+f[0]);if(PK.includes(f[0]))e.addEventListener("input",()=>{chkOff();if(f[0]=="v0")v0ok()});e.value=fmt(P[f[0]]);e.oninput=ev=>{adjOff();if(["z","mx","my"].includes(f[0]))zreg();else if(ZK.includes(f[0]))zwx();if(ev&&WX.includes(f[0])){const w=P.wx&&P.wx.src=="MET"?P.wx:{src:"hånd",t:Date.now()};w.hand=true;if(f[0]=="W"||f[0]=="wd")delete w.s;P.wx=w;if($("ws"))$("ws").textContent=""}P[f[0]]=Array.isArray(f[3])?e.value:num(e.value);save();run()}});
 const SL={W:["Vindstyrke, glider",0,20,.5],ang:["Skuddvinkel, glider",-45,45,1]};
 for(const k in SL){const[t,a,b,st]=SL[k],r=document.createElement("input");r.type="range";r.id="s_"+k;r.min=a;r.max=b;r.step=st;r.setAttribute("aria-label",t);$("i_"+k).parentElement.after(r);
  r.oninput=()=>{const e=$("i_"+k);e.value=fmt(Number(r.value));e.oninput({})}}
@@ -246,7 +248,7 @@ function plot(){const g=$("plot");if($("out").hidden||!R||!R.far||!(R.near>=0)){
  o+=`<path class="curve" d="M${h.slice(0,end+1).map((v,x)=>f(X(x))+" "+f(Y(v))).join("L")}"/>`;
  for(const x of[R.z2,R.far])if(x){const low=x==R.far;o+=`<circle class="pt" cx="${f(X(x))}" cy="${f(Y(h[x]))}" r="4"/><text class="lab" x="${f(X(x)+(low?0:6))}" y="${f(Y(h[x])+(low?18:-7))}" text-anchor="${low?"middle":"start"}">${x} m</text>`}
  g.innerHTML=o}
-function run(){run_();plot();libList();libShow();warnline();$("angs").textContent=`Skuddvinkel ${fmt(P.ang)}°`}
+function run(){run_();plot();libList();libShow();warnline();$("angs").textContent=`Skuddvinkel ${fmt(P.ang)}° · hopp ${P.aj!="På"?"av":P.len>0?"på":"krever kulelengde"}`}
 function run_(){if(newV0)c0();slide();unz();const off=P.model=="G1"?"bc7":"bc1";for(const k of["bc1","bc7"])$("i_"+k).parentElement.hidden=k==off;
  const bad=F.filter(f=>{if(f[0]==off)return false;const v=P[f[0]],empty=v==null||Number.isNaN(v),ok=(empty&&(f[0]=="len"||f[0]=="bc7"&&P.model=="G1"||f[0]=="bc1"&&P.model=="G7"))||(Array.isArray(f[3])?f[3].includes(v):Number.isFinite(v)&&v>=f[3]&&v<=f[4]&&(!f[5]||Number.isInteger(v)));$("i_"+f[0]).classList.toggle("bad",!ok);return!ok});
  $("err").hidden=!bad.length;$("out").hidden=!!bad.length;
@@ -270,7 +272,7 @@ let jfm="kb",jw="4";try{jfm=localStorage.getItem("kbtm")=="jf"?"jf":"kb";jw=loca
 function pickMode(){for(const b of $("tmode").children)b.setAttribute("aria-pressed",b.dataset.m==jfm);$("tkb").hidden=jfm!="kb";$("jfw").hidden=jfm!="jf"}
 function card(){const w=num($("jw").value),ok=w>=0&&w<=20;$("jw").classList.toggle("bad",!ok);$("ji").disabled=!ok;$("jm").textContent="";jfd=null;
  if(!ok){$("jf").textContent="Vind: 0–20 m/s.";return}
- const A=calc({...P,ang:0,W:w,wd:3}),B=calc({...P,ang:0,W:w,wd:9}),title=$("cn_g").textContent,name=title.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
+ const A=calc({...P,ang:0,aj:"Av",W:w,wd:3}),B=calc({...P,ang:0,aj:"Av",W:w,wd:9}),title=$("cn_g").textContent,name=title.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
  let h=`<p><b>${name}</b><br>Innskutt ${P.z} m · ${fmt(P.click)} cm/klikk · ${fmt(P.T)} °C, ${fmt(P.p)} hPa</p><table><thead><tr><th>m</th><th>Høyde<br>klikk</th><th>Vind ${fmt(w)} m/s<br>klikk</th><th>Sirkel<br>min. cm</th></tr></thead><tbody>`;
  jfd={title,sub:`Innskutt ${P.z} m · ${fmt(P.click)} cm/klikk · ${fmt(P.T)} °C, ${fmt(P.p)} hPa`,w:fmt(w),rows:[]};
  for(const x of JF){const e=Math.round(A.at(x).cu),d=Math.round(Math.abs(A.at(x).h-B.at(x).h)/2/(P.click*x/100));const r=[x,e?(e>0?"↑ ":"↓ ")+Math.abs(e):"0",d,fmt(+(Math.ceil(x/12*10-1e-9)/10).toFixed(1))];jfd.rows.push(r);h+=`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}
@@ -307,10 +309,12 @@ const store=()=>{try{localStorage.setItem("kbS",JSON.stringify(S))}catch(e){}};
 sync=()=>{Object.assign(cur("r").v,pick(RK));Object.assign(cur("p").v,pick(PK));if(S.z[key()])S.z[key()]=pick(ZK);store()};
 chkOff=()=>{if(cur("p").chk){delete cur("p").chk;store();run()}};
 v0ok=()=>{if(cur("p").v0c){delete cur("p").v0c;store();run()}};
-zreg=()=>{if(!S.z[key()])S.z[key()]={}};
+zreg=()=>{if(!S.z[key()])S.z[key()]={};delete P.zwk};
+// vær fylt inn før innskytingen er registrert: behold det, men regn ikke patronen som innskutt
+zwx=()=>{if(!S.z[key()])P.zwk=key()};
 const put=(k,v)=>{P[k]=v===""?NaN:v;$("i_"+k).value=fmt(v)};
 function unz(){const none=!S.z[key()];$("nz").hidden=!none;$("reg").hidden=!none;
- if(none){put("T0",P.T);put("p0",P.p);put("rh0",P.rh)}}
+ if(none&&P.zwk!==key()){put("T0",P.T);put("p0",P.p);put("rh0",P.rh)}}
 const CALS=[".22 LR",".222 Rem",".223 Rem","5,6x52R",".22-250 Rem",".243 Win",".25-06 Rem","6,5x47 Lapua","6,5 Creedmoor","6,5x55","6,5x65 RWS",".270 Win",".270 WSM","7x57","7x64","7x65R","7 mm-08 Rem","7 mm PRC","7 mm Rem Mag",".308 Win",".30-06 Sprg",".30 R Blaser",".300 WSM",".300 Win Mag",".300 PRC","8x57 JS","8x57 JRS",".338 Win Mag",".338 Lapua Mag","9,3x57","9,3x62","9,3x74R",".375 H&H Mag"];
 const other={r:false,p:false};
 const nk=c=>c.toLowerCase().replace(/\s/g,"").replace(/\./g,",").replace(/×/g,"x");
@@ -372,20 +376,34 @@ function lists(){for(const k of["r","p"]){const ul=$("ul_"+k),none=k=="p"&&noPat
  if(h){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="name";b.textContent=`Skjult: ${h} med annet/uten kaliber`;b.onclick=()=>edit("p",true);li.append(b);ul.append(li)}}}
 for(const k of["r","p"])$("add_"+k).onclick=()=>{edit(k);main.classList.remove("only");$("vt").textContent=k=="r"?"Rifle":"Patron";$("new_"+k).onclick()};
 const disarm=()=>{for(const k of["r","p"]){const b=$("del_"+k);b.dataset.armed="";b.textContent="Slett "+WORD[k].toLowerCase()}};
-var LIB=[["Lapua","22","Naturalis N566",50,3.2,5.69,0.197,null],["Lapua","22","FMJ Spitzer S569",55,3.6,5.69,0.255,null],["Lapua","22","Scenar-L GB544",69,4.5,5.69,0.341,0.171],["Lapua","22","Scenar-L GB545",77,5.0,5.69,0.386,0.193],["Lapua","65","FMJ Spitzer S341",100,6.5,6.71,0.25,null],["Lapua","65","Scenar GB504",100,6.5,6.71,0.424,0.212],["Lapua","65","Scenar GB464",108,7.0,6.71,0.465,0.231],["Lapua","65","Scenar-L GB547",120,7.8,6.71,0.497,0.246],["Lapua","65","TrueRange TRX N583",120,7.8,6.71,0.428,0.212,35.01],["Lapua","65","Scenar GB489",123,8.0,6.71,0.527,0.263],["Lapua","65","Scenar-L GB546",136,8.8,6.71,0.545,0.274],["Lapua","65","Scenar GB458",139,9.0,6.71,0.578,0.29],["Lapua","65","Naturalis N563",140,9.1,6.71,0.201,null],["Lapua","65","Mega E471",155,10.1,6.71,0.377,null],["Lapua","7","Scenar-L GB553",150,9.7,7.21,0.526,0.26],["Lapua","7","Naturalis N564",156,10.1,7.21,0.28,null],["Lapua","7","Scenar-L GB554",180,11.7,7.21,0.661,0.332],["Lapua","30","FMJ Spitzer S374",123,8.0,7.83,0.27,null],["Lapua","30","FMJ Spitzer S405 (.311)",123,8.0,7.91,0.257,null],["Lapua","30","Mega E469",150,9.72,7.83,0.33,null],["Lapua","30","TrueRange TRX N585",150,9.7,7.83,0.384,0.19,33.62],["Lapua","30","Scenar-L GB552",155,10.0,7.83,0.46,0.23],["Lapua","30","TrueRange TRX N584",165,10.7,7.83,0.49,0.243,37.61],["Lapua","30","Scenar GB422",167,10.85,7.83,0.446,0.223],["Lapua","30","Naturalis N558",170,11.0,7.83,0.354,0.177],["Lapua","30","Scenar-L GB550",175,11.3,7.83,0.49,0.247],["Lapua","30","Mega E415",185,12.0,7.83,0.319,null],["Lapua","30","Scenar GB432",185,12.0,7.83,0.482,0.242],["Lapua","30","Mega E401",200,13.0,7.83,0.344,null],["Lapua","30","Scenar-L GB551",220,14.3,7.83,0.647,0.324],["Lapua","8","Naturalis N559",180,11.7,8.2,0.357,0.179],["Lapua","93","Naturalis N560",250,16.2,9.3,0.419,0.215],["Lapua","93","Mega E433",285,18.5,9.3,0.339,null],["Norma","lr","TAC-22",40,2.6,5.7,0.132,null,null,330],["Norma","22","Oryx",55,3.6,5.69,0.185,null],["Norma","22","GTX",69,4.5,5.69,0.393,null],["Norma","65","GTX",100,6.5,6.71,0.345,null],["Norma","65","GTX",120,7.8,6.71,0.499,0.248],["Norma","65","Diamond Line",130,8.4,6.71,0.548,null],["Norma","65","GTX",130,8.4,6.71,0.548,null],["Norma","65","Bondstrike",143,9.27,6.71,0.629,null],["Norma","65","GTX",143,9.27,6.71,0.635,null],["Norma","65","Oryx",156,10.1,6.71,0.348,null],["Norma","7","Oryx",156,10.1,7.21,0.33,null],["Norma","7","Bondstrike",165,10.7,7.21,0.632,null],["Norma","7","Oryx",170,11.0,7.21,0.324,null],["Norma","30","GTX",155,10.0,7.82,0.384,null],["Norma","30","Oryx",165,10.7,7.82,0.333,null],["Norma","30","GTX",168,10.9,7.82,0.438,null],["Norma","30","GTX",175,11.3,7.82,0.547,null],["Norma","30","Bondstrike",180,11.7,7.82,0.615,null],["Norma","30","Oryx",180,11.7,7.82,0.354,null],["Norma","30","Oryx",200,13.0,7.82,0.338,null],["Norma","8","Oryx",196,12.7,8.2,0.331,null],["Norma","93","Oryx",232,15.0,9.3,0.267,null],["Norma","93","Oryx",285,18.5,9.3,0.356,null],["Norma","93","Oryx",325,21.1,9.3,0.383,null],["Barnes","22","TTSX FB",50,3.24,5.69,0.229,null],["Barnes","22","Match Burner FB",52,3.37,5.69,0.224,null],["Barnes","22","TTSX BT",55,3.56,5.69,0.272,null],["Barnes","22","TTSX BT",62,4.02,5.69,0.294,null],["Barnes","22","Match Burner BT",69,4.47,5.69,0.339,null],["Barnes","22","LRX BT",77,4.99,5.69,0.404,null],["Barnes","22","Match Burner BT",77,4.99,5.69,0.352,null],["Barnes","22","Match Burner BT",85,5.51,5.69,0.41,null],["Barnes","65","TTSX BT",100,6.48,6.71,0.359,null],["Barnes","65","Match Burner BT",120,7.78,6.71,0.476,null],["Barnes","65","TTSX BT",120,7.78,6.71,0.412,null],["Barnes","65","LRX BT",127,8.23,6.71,0.468,null],["Barnes","65","Match Burner BT",140,9.07,6.71,0.586,null],["Barnes","65","Match Burner BT",145,9.4,6.71,0.703,null],["Barnes","7","TTSX FB",110,7.13,7.21,0.319,null],["Barnes","7","TTSX BT",120,7.78,7.21,0.373,null],["Barnes","7","LRX BT",139,9.01,7.21,0.434,null],["Barnes","7","TTSX BT",140,9.07,7.21,0.412,null],["Barnes","7","LRX BT",145,9.4,7.21,0.449,null],["Barnes","7","TTSX BT",150,9.72,7.21,0.424,null],["Barnes","7","LRX BT",160,10.37,7.21,0.608,null],["Barnes","7","LRX BT",168,10.89,7.21,0.513,null],["Barnes","7","Match Burner BT",171,11.08,7.21,0.645,null],["Barnes","30","TTSX FB",110,7.13,7.82,0.295,null],["Barnes","30","TTSX BT",130,8.42,7.82,0.35,null],["Barnes","30","TTSX BT",150,9.72,7.82,0.42,null],["Barnes","30","Match Burner BT",155,10.04,7.82,0.467,null],["Barnes","30","TTSX BT",165,10.69,7.82,0.442,null],["Barnes","30","TTSX BT",168,10.89,7.82,0.47,null],["Barnes","30","LRX BT",175,11.34,7.82,0.508,null],["Barnes","30","Match Burner BT",175,11.34,7.82,0.521,null],["Barnes","30","TTSX BT",180,11.66,7.82,0.484,null],["Barnes","30","LRX BT",190,12.31,7.82,0.541,null],["Barnes","30","LRX BT",200,12.96,7.82,0.546,null],["Barnes","30","LRX BT",208,13.48,7.82,0.633,null],["Barnes","30","LRX BT BR",212,13.74,7.82,0.705,null],["Barnes","8","TTSX BT",160,10.37,8.2,0.4,null],["Barnes","93","TTSX BT",250,16.2,9.3,0.44,null]];var calGroup=c=>!c?"":/LR/.test(c)?"lr":/^(\.22[23-]|\.222|5,6)/.test(c)?"22":/^6,5/.test(c)?"65":/^7/.test(c)?"7":/^(\.30|\.308)/.test(c)?"30":/^8/.test(c)?"8":/^9,3/.test(c)?"93":"-";
+var LIB=[["Lapua","22","Naturalis N566",50,3.2,5.69,0.197,null],["Lapua","22","FMJ Spitzer S569",55,3.6,5.69,0.255,null],["Lapua","22","Scenar-L GB544",69,4.5,5.69,0.341,0.171],["Lapua","22","Scenar-L GB545",77,5.0,5.69,0.386,0.193],["Lapua","65","FMJ Spitzer S341",100,6.5,6.71,0.25,null],["Lapua","65","Scenar GB504",100,6.5,6.71,0.424,0.212],["Lapua","65","Scenar GB464",108,7.0,6.71,0.465,0.231],["Lapua","65","Scenar-L GB547",120,7.8,6.71,0.497,0.246],["Lapua","65","TrueRange TRX N583",120,7.8,6.71,0.428,0.212,35.01],["Lapua","65","Scenar GB489",123,8.0,6.71,0.527,0.263],["Lapua","65","Scenar-L GB546",136,8.8,6.71,0.545,0.274],["Lapua","65","Scenar GB458",139,9.0,6.71,0.578,0.29],["Lapua","65","Naturalis N563",140,9.1,6.71,0.201,null],["Lapua","65","Mega E471",155,10.1,6.71,0.377,null],["Lapua","7","Scenar-L GB553",150,9.7,7.21,0.526,0.26],["Lapua","7","Naturalis N564",156,10.1,7.21,0.28,null],["Lapua","7","Scenar-L GB554",180,11.7,7.21,0.661,0.332],["Lapua","30","FMJ Spitzer S374",123,8.0,7.83,0.27,null],["Lapua","30","Mega E469",150,9.72,7.83,0.33,null],["Lapua","30","TrueRange TRX N585",150,9.7,7.83,0.384,0.19,33.62],["Lapua","30","Scenar-L GB552",155,10.0,7.83,0.46,0.23],["Lapua","30","TrueRange TRX N584",165,10.7,7.83,0.49,0.243,37.61],["Lapua","30","Scenar GB422",167,10.85,7.83,0.446,0.223],["Lapua","30","Naturalis N558",170,11.0,7.83,0.354,0.177],["Lapua","30","Scenar-L GB550",175,11.3,7.83,0.49,0.247],["Lapua","30","Mega E415",185,12.0,7.83,0.319,null],["Lapua","30","Scenar GB432",185,12.0,7.83,0.482,0.242],["Lapua","30","Mega E401",200,13.0,7.83,0.344,null],["Lapua","30","Scenar-L GB551",220,14.3,7.83,0.647,0.324],["Lapua","31","FMJ Spitzer S405",123,8.0,7.91,0.257,null],["Lapua","8","Naturalis N559",180,11.7,8.2,0.357,0.179],["Lapua","93","Naturalis N560",250,16.2,9.3,0.419,0.215],["Lapua","93","Mega E433",285,18.5,9.3,0.339,null],["Norma","lr","TAC-22",40,2.6,5.7,0.132,null,null,330],["Norma","22","Oryx",55,3.6,5.69,0.185,null],["Norma","22","GTX",69,4.5,5.69,0.393,null],["Norma","65","GTX",100,6.5,6.71,0.345,null],["Norma","65","GTX",120,7.8,6.71,0.499,0.248],["Norma","65","Diamond Line",130,8.4,6.71,0.548,null],["Norma","65","GTX",130,8.4,6.71,0.548,null],["Norma","65","Bondstrike",143,9.27,6.71,0.629,null],["Norma","65","GTX",143,9.27,6.71,0.635,null],["Norma","65","Oryx",156,10.1,6.71,0.348,null],["Norma","7","Oryx",156,10.1,7.21,0.33,null],["Norma","7","Bondstrike",165,10.7,7.21,0.632,null],["Norma","7","Oryx",170,11.0,7.21,0.324,null],["Norma","30","GTX",155,10.0,7.82,0.384,null],["Norma","30","Oryx",165,10.7,7.82,0.333,null],["Norma","30","GTX",168,10.9,7.82,0.438,null],["Norma","30","GTX",175,11.3,7.82,0.547,null],["Norma","30","Bondstrike",180,11.7,7.82,0.615,null],["Norma","30","Oryx",180,11.7,7.82,0.354,null],["Norma","30","Oryx",200,13.0,7.82,0.338,null],["Norma","8","Oryx",196,12.7,8.2,0.331,null],["Norma","93","Oryx",232,15.0,9.3,0.267,null],["Norma","93","Oryx",285,18.5,9.3,0.356,null],["Norma","93","Oryx",325,21.1,9.3,0.383,null],["Barnes","22","TTSX FB",50,3.24,5.69,0.229,null],["Barnes","22","Match Burner FB",52,3.37,5.69,0.224,null],["Barnes","22","TTSX BT",55,3.56,5.69,0.272,null],["Barnes","22","TTSX BT",62,4.02,5.69,0.294,null],["Barnes","22","Match Burner BT",69,4.47,5.69,0.339,null],["Barnes","22","LRX BT",77,4.99,5.69,0.404,null],["Barnes","22","Match Burner BT",77,4.99,5.69,0.352,null],["Barnes","22","Match Burner BT",85,5.51,5.69,0.41,null],["Barnes","65","TTSX BT",100,6.48,6.71,0.359,null],["Barnes","65","Match Burner BT",120,7.78,6.71,0.476,null],["Barnes","65","TTSX BT",120,7.78,6.71,0.412,null],["Barnes","65","LRX BT",127,8.23,6.71,0.468,null],["Barnes","65","Match Burner BT",140,9.07,6.71,0.586,null],["Barnes","65","Match Burner BT",145,9.4,6.71,0.703,null],["Barnes","7","TTSX FB",110,7.13,7.21,0.319,null],["Barnes","7","TTSX BT",120,7.78,7.21,0.373,null],["Barnes","7","LRX BT",139,9.01,7.21,0.434,null],["Barnes","7","TTSX BT",140,9.07,7.21,0.412,null],["Barnes","7","LRX BT",145,9.4,7.21,0.449,null],["Barnes","7","TTSX BT",150,9.72,7.21,0.424,null],["Barnes","7","LRX BT",160,10.37,7.21,0.608,null],["Barnes","7","LRX BT",168,10.89,7.21,0.513,null],["Barnes","7","Match Burner BT",171,11.08,7.21,0.645,null],["Barnes","30","TTSX FB",110,7.13,7.82,0.295,null],["Barnes","30","TTSX BT",130,8.42,7.82,0.35,null],["Barnes","30","TTSX BT",150,9.72,7.82,0.42,null],["Barnes","30","Match Burner BT",155,10.04,7.82,0.467,null],["Barnes","30","TTSX BT",165,10.69,7.82,0.442,null],["Barnes","30","TTSX BT",168,10.89,7.82,0.47,null],["Barnes","30","LRX BT",175,11.34,7.82,0.508,null],["Barnes","30","Match Burner BT",175,11.34,7.82,0.521,null],["Barnes","30","TTSX BT",180,11.66,7.82,0.484,null],["Barnes","30","LRX BT",190,12.31,7.82,0.541,null],["Barnes","30","LRX BT",200,12.96,7.82,0.546,null],["Barnes","30","LRX BT",208,13.48,7.82,0.633,null],["Barnes","30","LRX BT BR",212,13.74,7.82,0.705,null],["Barnes","8","TTSX BT",160,10.37,8.2,0.4,null],["Barnes","93","TTSX BT",250,16.2,9.3,0.44,null]];
+// kulegruppe ut fra kulediameter, ikke bare navnet. "-" = ingen kuler i biblioteket
+function calGroup(c){const s=(c||"").toLowerCase().replace(/\s/g,"").replace(/\./g,",").replace(/×/g,"x"),is=r=>r.test(s);
+ return!s?"":is(/^,?22(lr|lfb|long)/)?"lr":is(/carcano|^5,6x52/)?"-"
+ :is(/^,?22([0-5]|-250|hornet)|^5,56|^5,6x/)?"22"
+ :is(/^6,5|^,?26[04]/)?"65"
+ :is(/^7(x|mm|-)|^,?28[04]/)?"7"
+ :is(/^,?303|^7,62x(39|54)/)?"31"
+ :is(/^,?30[0678]|^,?30(-|r|carb)|^7,5x55|^7,62x(51|63|67)|^7,62nato/)?"30"
+ :is(/^8x\d+[ij]?r?s|^8mm(rem|mauser)|^,?325/)?"8"
+ :is(/^9,3/)?"93":"-"}
 function libList(){const g=calGroup(cur("p").cal||cur("r").cal),el=$("lib");if(el.dataset.g===g)return;el.dataset.g=g;
- const list=LIB.map((r,i)=>[r,i]).filter(([r])=>!g||r[1]==g),NM={"lr":".22 LR","22":".22","65":"6,5","7":"7 mm","30":".30","8":"8 mm","93":"9,3"};
+ const list=LIB.map((r,i)=>[r,i]).filter(([r])=>!g||r[1]==g),NM={"lr":".22 LR","22":".22","65":"6,5","7":"7 mm","30":".30","31":".311","8":"8 mm","93":"9,3"};
  el.disabled=!list.length;el.innerHTML=`<option value="">${list.length?"Velg kule …":"Ingen kuler for dette kaliberet"}</option>`+["Lapua","Norma","Barnes"].map(b=>{const o=list.filter(([r])=>r[0]==b);return o.length?`<optgroup label="${b}">${o.map(([r,i])=>`<option value="${i}">${g?"":NM[r[1]]+" · "}${r[0]} ${r[2]} ${r[3]} gr</option>`).join("")}</optgroup>`:""}).join("")}
 // vis valgt kule: den lagrede, ellers eneste treff på tallene
 function libKey(r){return r.slice(0,4).join("|")}function libFits(r){return P.m===r[4]&&P.dia===r[5]&&P.bc1===r[6]&&(r[7]?P.model=="G7"&&P.bc7===r[7]:P.model=="G1")}
 function libShow(){const el=$("lib"),ok=[...el.options].filter(o=>o.value!==""&&libFits(LIB[o.value])),o=ok.find(o=>libKey(LIB[o.value])==cur("p").lib)||(ok.length==1?ok[0]:null);el.value=o?o.value:""}
 $("lib").onchange=()=>{const i=$("lib").value;if(i==="")return;const[b,,name,gr,g,dia,g1,g7,len=null,v0=null]=LIB[i];
+ // ny kule: gamle innskytinger med patronen gjelder ikke lenger
+ let gone=0;if(!libFits(LIB[i])){for(const q in S.z)if(q.split("|")[1]===cur("p").id){delete S.z[q];gone++}
+  if(gone){put("z",100);put("mx",0);put("my",0)}delete P.zwk}
  const set=(k,v)=>{const e=$("i_"+k);e.value=v===null?"":fmt(v);e.oninput()};
  set("model",g7?"G7":"G1");$("i_model").value=g7?"G7":"G1";set("bc7",g7);set("bc1",g1);set("m",g);set("dia",dia);set("len",len);if(v0)set("v0",v0);
  const p=cur("p");delete p.chk;p.v0c=true;if(/^Patron \d+$/.test(p.name)){p.name=`${b} ${name} ${gr} gr`;$("pn_p").value=p.name}
  p.lib=libKey(LIB[i]);store();names();run();
- $("libm").textContent=`${v0?`Fabrikkens V0 ${v0} m/s er fylt inn. Mål gjerne selv, og legg inn kulelengde.`:len?"Legg inn V0.":"Legg inn V0 og kulelengde."}`};
+ $("libm").textContent=`${v0?`Fabrikkens V0 ${v0} m/s er fylt inn. Mål gjerne selv, og legg inn kulelengde.`:len?"Legg inn V0.":"Legg inn V0 og kulelengde."}${gone?" Innskytingen med forrige kule er slettet.":""}`};
 function load(keep){for(const o of S.r){const d=(o.t.n_r||"").split("\n")[0].trim();if(d&&/^Rifle \d+$/.test(o.name))o.name=d}S.ar=cur("r").id;if(!keep)match();S.ap=cur("p").id;adjOff();disarm();
+ if(P.zwk!==key())delete P.zwk;
  const z=S.z[key()]||{z:100,mx:0,my:0};
  for(const [o,ks] of[[cur("r").v,RK],[cur("p").v,PK],[z,ZK]])for(const k of ks)if(k in o)put(k,o[k]===null?"":o[k]);
  for(const k of["r","p"]){for(const i of NT[k])$(i).value=cur(k).t[i]||"";$("pn_"+k).value=cur(k).name}
@@ -394,8 +412,8 @@ for(const k of["r","p"]){
  $("sel_"+k).onchange=()=>{S["a"+k]=$("sel_"+k).value;load(k=="p")};
  $("pn_"+k).oninput=()=>{cur(k).name=$("pn_"+k).value;store();names()};
  for(const i of NT[k])$(i).oninput=()=>{cur(k).t[i]=$(i).value;store()};
- $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t},lib:c.lib,cal:(k=="p"&&cur("r").cal)||c.cal||""};
-  if(k=="p"){if(cur("r").cal&&c.cal!==cur("r").cal)o.chk=`${c.name} (${c.cal||"uten kaliber"})`;else delete o.chk};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
+ $("new_"+k).onclick=()=>{const c=cur(k),o={id:uid(),name:`${WORD[k]} ${S[k].length+1}`,v:{...c.v},t:{...c.t},lib:c.lib,cal:(k=="p"&&cur("r").cal)||c.cal||""};if(c.v0c)o.v0c=true;if(c.chk)o.chk=c.chk;
+  if(k=="p"){if(cur("r").cal&&c.cal!==cur("r").cal)o.chk=`${c.name} (${c.cal||"uten kaliber"})`};S[k].push(o);S["a"+k]=o.id;load();$("pn_"+k).focus();$("pn_"+k).select()};
  $("del_"+k).onclick=()=>{const b=$("del_"+k);if(S[k].length<2)return;
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Trykk igjen for å slette";return}
   const id=cur(k).id;S[k]=S[k].filter(o=>o.id!==id);for(const q in S.z)if(q.split("|").includes(id))delete S.z[q];S["a"+k]=S[k][0].id;load()}}
@@ -405,7 +423,7 @@ for(const k of["r","p"]){
  $("co_"+k).onchange=()=>{const t=$("co_"+k).value.trim();if(!t)return;other[k]=false;set(CALS.find(c=>nk(c)===nk(t))||t)}}
 $("reg").onclick=()=>{zreg();save();run()};
 load();
-const SH=["vz","ang","W","wd","T","p","rh"],msg=t=>$("bkm").textContent=t;let pending=null;
+const SH=["vz","ang","aj","W","wd","T","p","rh"],msg=t=>$("bkm").textContent=t;let pending=null;
 const calm=()=>{pending=null;$("rs").hidden=true};
 const count=b=>`${b.S.r.length} ${b.S.r.length>1?"rifler":"rifle"}, ${b.S.p.length} ${b.S.p.length>1?"patroner":"patron"}, ${Object.keys(b.S.z).length} innskyting${Object.keys(b.S.z).length==1?"":"er"}`;
 const snap=()=>{calm();save();return{app:"kulebane",v:1,dato:new Date().toISOString(),S,felles:{...pick(SH),wx:P.wx},tabell:tv}};
@@ -422,7 +440,7 @@ const parse=x=>{const b=JSON.parse(x.trim()),list=a=>Array.isArray(a)&&a.length&
  if(!obj(b)||b.app!=="kulebane"||!obj(b.S)||!list(b.S.r)||!list(b.S.p)||!obj(b.S.z)||!Object.values(b.S.z).every(obj))throw 0;return b};
 $("rs").onclick=()=>{let b;try{b=parse($("bkt").value)}catch(e){calm();return msg("Fila er ikke en hel sikkerhetskopi fra Kulebane. Ingenting er endret.")}
  if(!pending){pending=1;$("rs").hidden=false;return msg(`Kopi fra ${new Date(b.dato).toLocaleDateString("no")}: ${count(b)}. Alt som ligger i appen nå, blir erstattet.`)}
- calm();S=b.S;const f=obj(b.felles)?b.felles:{};if("W" in f&&!("wd" in f)){f.wd=f.W<0?9:3;f.W=Math.abs(f.W)}for(const k of SH)if(k in f)put(k,f[k]===null?"":f[k]);
+ calm();S=b.S;delete P.zwk;const f=obj(b.felles)?b.felles:{};if("W" in f&&!("wd" in f)){f.wd=f.W<0?9:3;f.W=Math.abs(f.W)}for(const k of SH)if(k in f)put(k,f[k]===null?"":f[k]);
  if(obj(f.wx))P.wx=f.wx;else delete P.wx;
  if(obj(b.tabell))for(const k in tv)if(k in b.tabell){tv[k]=b.tabell[k];$(k).value=tv[k]}
  try{localStorage.setItem("kbt",JSON.stringify(tv))}catch(e){}
@@ -448,7 +466,7 @@ zfetch=s=>{const who=()=>S.ap+"|"+S.ar,id=who();
   s(`${v.hm}, ${Math.round(alt)} moh.`,true);
  }catch(x){s("Fikk ikke vær ("+x.message+").",false)}},
  x=>s("Fikk ikke posisjon ("+x.message+")."  ,false),{enableHighAccuracy:true,timeout:20000})};
-$("zbtn").onclick=()=>zfetch((t,ok)=>$("zws").textContent=ok?`Hentet ${t}`:t);
+$("zbtn").onclick=()=>zfetch((t,ok)=>$("zws").textContent=ok?`Hentet ${t}${$("reg").hidden?"":" Trykk «Registrer innskyting» når du har skutt inn."}`:t);
 $("wx").onclick=()=>{const s=m=>$("ws").textContent=m,az=num($("az").value);
  if($("az").value===""||!(az>=0&&az<=360))return s("Fyll inn skyteretning.");
  if(!navigator.geolocation)return s("Posisjon ikke tilgjengelig.");
